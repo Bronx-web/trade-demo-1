@@ -74,7 +74,7 @@ const Navbar: React.FC = () => {
                 onClick={() => setIsOpen(false)}
                 className={`block px-3 py-2 rounded-md text-base font-medium ${
                   isActive(link.path) 
-                    ? 'text-[#F88913] bg-red-50' 
+                    ? 'text-[#F88913] bg-orange-50' 
                     : 'text-gray-600 hover:text-[#F88913] hover:bg-gray-50'
                 }`}
               >

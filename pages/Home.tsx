@@ -26,14 +26,14 @@ const Home: React.FC = () => {
             <span className="bg-[#F88913] inline-block px-3 py-1 mt-2">ONE BRICK AT A TIME</span>
           </h1>
           <p className="mt-4 text-lg md:text-2xl font-light max-w-2xl text-gray-200">
-            Delivering Precision Brick & Block For Residential & Commercial Builds.
+            Delivering Precision Brick & Block For Residential & Commercial Builds in Chritchurch.
           </p>
           {/* <p className="mt-4 text-base md:text-lg font-semibold text-[#F88913] italic">
             Building a better world, one brick at a time.
           </p> */}
           <div className="mt-[12.5rem] flex flex-col sm:flex-row gap-4">
-            <Link to="/booking" className="inline-block bg-[#F88913] hover:bg-[#b03848] text-white px-8 py-4 text-center rounded-sm font-bold oswald tracking-wider transition-all transform hover:scale-[1.02] active:scale-95">
-              GET AN INSTANT QUOTE
+            <Link to="/booking" className="inline-block bg-[#F88913] hover:bg-[#FFA43D] text-white px-8 py-4 text-center rounded-sm font-bold oswald tracking-wider transition-all transform hover:scale-[1.02] active:scale-95">
+              USE QUOTE CALCULATOR
             </Link>
             <Link to="/projects" className="inline-block bg-white hover:bg-gray-100 text-gray-900 px-8 py-4 text-center rounded-sm font-bold oswald tracking-wider transition-all transform hover:scale-[1.02] active:scale-95">
               VIEW RECENT WORK
@@ -80,7 +80,7 @@ const Home: React.FC = () => {
                 description: 'Execution of Brick and Block work to NZS 3604 standards with a clean, professional finish.',
               },
             ].map((item) => (
-              <div key={item.step}>
+              <div key={item.step} className="text-center">
                 <span className="text-5xl font-bold oswald text-black/10">{item.step}</span>
                 <h3 className="text-xl font-bold oswald mt-2 mb-3 uppercase">{item.title}</h3>
                 <p className="text-gray-600 leading-relaxed">{item.description}</p>

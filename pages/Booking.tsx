@@ -204,7 +204,7 @@ const Booking: React.FC = () => {
               disabled={!isCalculateButtonEnabled || isCalculating}
               className={`flex items-center gap-3 px-8 py-4 rounded-md font-bold oswald text-xl uppercase tracking-widest transition-all duration-300
                 ${isCalculateButtonEnabled && !isCalculating 
-                  ? 'bg-[#F88913] text-white hover:bg-[#b03848] active:scale-95 shadow-md' 
+                  ? 'bg-[#F88913] text-white hover:bg-[#FFA43D] active:scale-95 shadow-md' 
                   : 'bg-gray-200 text-gray-500 cursor-not-allowed'
                 }`}
             >
