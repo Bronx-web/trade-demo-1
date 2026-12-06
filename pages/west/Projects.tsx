@@ -77,7 +77,7 @@ const Projects: React.FC = () => {
             <figcaption className="mt-4 text-center text-white">
               <span className="font-display uppercase text-xl">{list[open].title}</span>
               <span className="block text-xs uppercase tracking-[0.16em] text-white/60 mt-1">
-                {list[open].tag} · {list[open].place} · {open + 1} / {list.length}
+                {list[open].tag} · {list[open].place}
               </span>
             </figcaption>
           </figure>

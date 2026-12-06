@@ -88,7 +88,6 @@ export const Header: React.FC = () => {
             >
               {({ isActive }) => (
                 <span className="flex items-baseline gap-1.5">
-                  <span className="text-[10px] text-ink/40">{l.n}</span>
                   <span className={`border-b ${isActive ? 'border-ink' : 'border-transparent group-hover:border-ink/40'}`}>{l.label}</span>
                 </span>
               )}
@@ -119,7 +118,6 @@ export const Header: React.FC = () => {
           <nav className="mx-auto max-w-7xl px-5 py-4 flex flex-col" aria-label="Mobile">
             {NAV.map((l) => (
               <NavLink key={l.to} to={l.to} end={l.to === '/'} className="flex items-baseline gap-3 py-3 border-b border-line last:border-0">
-                <span className="text-xs text-ink/40">{l.n}</span>
                 <span className="font-display text-2xl uppercase">{l.label}</span>
               </NavLink>
             ))}

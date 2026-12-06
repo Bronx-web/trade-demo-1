@@ -20,8 +20,7 @@ const Services: React.FC = () => (
               <img src={s.img} alt={s.title} className="w-full h-full object-cover" loading="lazy" />
             </div>
             <div>
-              <p className="font-display text-6xl text-ink/15">{s.n}</p>
-              <h2 className="mt-2 font-display uppercase text-4xl md:text-5xl leading-[0.95]">{s.title}</h2>
+              <h2 className="font-display uppercase text-4xl md:text-5xl leading-[0.95]">{s.title}</h2>
               <p className="mt-5 text-lg leading-relaxed text-ink/75">{s.body}</p>
               <ul className="mt-6 grid sm:grid-cols-2 gap-3">
                 {s.points.map((p) => (

@@ -57,3 +57,46 @@ h1, h2, h3, .oswald {
   letter-spacing: 0.22em;
 }
 .font-display { font-weight: 600; }
+
+/* West: hero slideshow. Each slide crossfades; the active one slowly zooms (Ken Burns). */
+.w-slide {
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.w-slide.is-on { opacity: 1; }
+.w-slide img { transform: scale(1.04); }
+.w-slide.is-on img { animation: w-kenburns 7s ease-out forwards; }
+@keyframes w-kenburns {
+  from { transform: scale(1.04); }
+  to { transform: scale(1.16); }
+}
+/* Hero headline: lines rise in on load */
+.w-rise {
+  opacity: 0;
+  transform: translateY(40%);
+  animation: w-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes w-rise {
+  to { opacity: 1; transform: none; }
+}
+/* Slide progress bar */
+.w-progress { animation: w-progress 6s linear forwards; transform-origin: left; }
+@keyframes w-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+/* Scroll reveal (components/west/Motion.tsx) */
+.w-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.w-reveal.is-in { opacity: 1; transform: none; }
+/* Work strip marquee: slower than the template default */
+.w-marquee { animation-duration: 45s; }
+@media (prefers-reduced-motion: reduce) {
+  .w-slide, .w-reveal { transition: none; }
+  .w-slide.is-on img, .w-progress { animation: none; }
+  .w-rise { animation: none; opacity: 1; transform: none; }
+  .w-reveal { opacity: 1; transform: none; }
+}

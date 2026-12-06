@@ -49,8 +49,7 @@ const About: React.FC = () => (
         <div className="mt-12 grid md:grid-cols-3 gap-10">
           {PILLARS.map((p, i) => (
             <div key={p.title} className="border-t border-ink pt-6">
-              <p className="text-xs text-ink/50">0{i + 1}</p>
-              <h3 className="mt-2 font-display uppercase text-3xl">{p.title}</h3>
+              <h3 className="font-display uppercase text-3xl">{p.title}</h3>
               <p className="mt-3 text-ink/70">{p.body}</p>
             </div>
           ))}
@@ -64,8 +63,7 @@ const About: React.FC = () => (
       <ol className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line">
         {PROCESS.map((s) => (
           <li key={s.n} className="bg-white p-8">
-            <p className="font-display text-5xl text-ink/20">{s.n}</p>
-            <h3 className="mt-4 font-display uppercase text-2xl">{s.title}</h3>
+            <h3 className="font-display uppercase text-2xl">{s.title}</h3>
             <p className="mt-2 text-ink/70">{s.body}</p>
           </li>
         ))}
