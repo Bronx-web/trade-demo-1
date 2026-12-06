@@ -80,8 +80,7 @@ export const MASONRY_ASSETS = {
   // Swap for the client's own job photos before launch.
   premium: {
     heroBg: 'images/terca/hero-dusk-house.jpg',
-    floatA: 'images/terca/brick-closeup.jpg',
-    floatB: 'images/terca/apartments.jpg',
+    aboutBg: 'images/terca/about-sunset-deck.jpg',
     crew: 'images/terca/on-site.jpg',
   },
   misc: {

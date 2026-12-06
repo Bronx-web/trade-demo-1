@@ -68,7 +68,6 @@ const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
-              <p className="text-[#F88913] font-bold tracking-[0.2em] uppercase text-xs md:text-sm mb-3">Selected Work</p>
               <h2 className="text-4xl md:text-5xl font-bold oswald uppercase text-white leading-tight">
                 Recent Builds
               </h2>

@@ -53,10 +53,7 @@ const JoinCrew: React.FC = () => {
           <img src={getAssetUrl(MASONRY_ASSETS.premium.crew)} alt="Brick crew on site" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
           <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-gray-950 via-gray-950/80 to-gray-950/30" />
           <div className="relative h-full flex flex-col justify-end p-8 md:p-12 lg:p-16">
-            <p className="inline-flex w-fit items-center gap-2 rounded-full bg-[#F88913] px-4 py-1.5 text-xs font-bold tracking-widest uppercase">
-              <span className="w-2 h-2 rounded-full bg-white animate-pulse" /> We're Hiring
-            </p>
-            <h2 className="mt-5 text-4xl md:text-6xl font-bold oswald uppercase leading-[0.95]">
+            <h2 className="text-4xl md:text-6xl font-bold oswald uppercase leading-[0.95]">
               Join Our <span className="text-[#F88913]">Crew</span>
             </h2>
             <p className="mt-4 text-gray-300 max-w-md">

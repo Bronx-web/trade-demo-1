@@ -140,7 +140,6 @@ export const Testimonials: React.FC = () => {
       <div ref={ref} className={`reveal ${inView ? 'is-in' : ''} max-w-7xl mx-auto px-6 sm:px-8 lg:px-12`}>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <p className="text-[#F88913] font-bold tracking-[0.2em] uppercase text-xs md:text-sm mb-3">Client Reviews</p>
             <h2 className="text-4xl md:text-5xl font-bold oswald uppercase text-gray-900 leading-tight">
               Trusted Across <span className="text-gray-300">Canterbury</span>
             </h2>
@@ -243,7 +242,6 @@ export const QuoteCta: React.FC = () => {
         <div className="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#F88913]/30 blur-3xl" aria-hidden="true" />
         <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div className="max-w-xl">
-            <p className="text-[#FFA43D] font-bold tracking-[0.2em] uppercase text-xs md:text-sm mb-3">Residential & Commercial</p>
             <h2 className="text-3xl md:text-5xl font-bold oswald uppercase leading-tight">Get Your Estimate in 60 Seconds</h2>
             <p className="mt-3 text-gray-300">Answer 5 quick questions. No obligation, no hard sell, same-day call back.</p>
           </div>
