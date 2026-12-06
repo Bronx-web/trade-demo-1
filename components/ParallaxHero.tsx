@@ -61,8 +61,8 @@ const ParallaxHero: React.FC = () => {
           </div>
 
           <div className="hero-rise [animation-delay:.45s] mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-gray-300">
-            {/* Answers the top homeowner complaints: no-shows, poor communication, price creep */}
-            <span className="flex items-center gap-2"><Tick /> We turn up when we say</span>
+            {/* Answers the top homeowner complaints: delays/no-shows, poor communication, price creep */}
+            <span className="flex items-center gap-2"><Tick /> Quick turnarounds, done on schedule</span>
             <span className="flex items-center gap-2"><Tick /> Quick replies, clear updates</span>
             <span className="flex items-center gap-2"><Tick /> Honest quotes, no surprise costs</span>
           </div>
