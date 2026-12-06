@@ -3,6 +3,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MASONRY_ASSETS, getAssetUrl } from '../constants/images';
 import FaqAccordion from '../components/FaqAccordion';
+import { StatsBar, Testimonials, QuoteCta } from '../components/HomePremium';
 
 const Home: React.FC = () => {
   return (
@@ -20,7 +21,7 @@ const Home: React.FC = () => {
             }}
           />
         </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-white w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-white w-full pb-12">
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold oswald leading-[1.1] mb-4">
             BUILT TO LAST <br />
             <span className="bg-[#F88913] inline-block px-3 py-1 mt-2">ONE BRICK AT A TIME</span>
@@ -42,6 +43,9 @@ const Home: React.FC = () => {
         </div>
       </section>
 
+      {/* Trust stats (overlaps hero) */}
+      <StatsBar />
+
       {/* Intro Section */}
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-4xl mx-auto px-6 text-center">
@@ -59,7 +63,6 @@ const Home: React.FC = () => {
       <section className="py-16 md:py-24 bg-soft-orange">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="text-center mb-12">
-            <p className="text-[#F88913] font-bold tracking-widest uppercase text-sm mb-2">Our Process</p>
             <h2 className="text-3xl md:text-4xl font-bold oswald text-gray-900 uppercase">How We Work</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -132,11 +135,16 @@ const Home: React.FC = () => {
         </div>
       </section>
 
+      {/* Testimonials */}
+      <Testimonials />
+
+      {/* Quote CTA */}
+      <QuoteCta />
+
       {/* FAQ */}
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="text-center mb-12">
-            <h2 className="text-[#F88913] font-bold tracking-widest uppercase text-sm mb-2">FAQs</h2>
             <h3 className="text-3xl md:text-4xl font-bold oswald text-gray-900 uppercase">Common Questions</h3>
           </div>
           <FaqAccordion />
