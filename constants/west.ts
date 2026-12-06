@@ -37,6 +37,7 @@ export const IMG = {
   texture: I('dark-brick-texture.jpg'),
   trowel: I('trowel-and-brick.jpg'),
   redGable: I('red-brick-gable-pillar.jpg'),
+  redGableHd: I('red-brick-gable-hd.jpg'), // 2x upscaled + sharpened for full-width banners
   redHome: I('red-brick-home.jpg'),
   letterbox: I('brick-letterbox.jpg'),
   blackHome2: I('black-brick-home-2.jpg'),

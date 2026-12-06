@@ -29,7 +29,7 @@ const Contact: React.FC = () => {
 
   return (
     <>
-      <PageHero line1="Let’s" line2="build." tagline={['Free quotes', BIZ.base, BIZ.region]} img={IMG.redWide} position="50% 50%" />
+      <PageHero line1="Let’s" line2="build." tagline={['Free quotes', BIZ.base, BIZ.region]} img={IMG.redGableHd} position="50% 40%" />
 
       <section className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28 grid lg:grid-cols-[1fr_1.1fr] gap-16">
         <div>
