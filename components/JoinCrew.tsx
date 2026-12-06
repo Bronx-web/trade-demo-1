@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { MASONRY_ASSETS, getAssetUrl } from '../constants/images';
 
 /**
@@ -15,6 +15,11 @@ const PERKS = [
   'Good gear, safe sites, solid crew',
 ];
 
+// CV upload: required, filters out tire kickers. Phone photo of a CV is fine.
+const CV_ACCEPT = '.pdf,.doc,.docx,.jpg,.jpeg,.png,.heic';
+const CV_EXT = /\.(pdf|docx?|jpe?g|png|heic)$/i;
+const CV_MAX_MB = 10;
+
 const empty = { name: '', phone: '', email: '', role: '', years: '', licence: '', message: '' };
 
 const JoinCrew: React.FC = () => {
@@ -22,6 +27,17 @@ const JoinCrew: React.FC = () => {
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
+  const [cv, setCv] = useState<File | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const pickCv = (file?: File) => {
+    if (!file) return;
+    if (!CV_EXT.test(file.name)) return setError('CV must be a PDF, Word doc or photo (JPG/PNG).');
+    if (file.size > CV_MAX_MB * 1024 * 1024) return setError(`CV must be under ${CV_MAX_MB} MB.`);
+    setError('');
+    setCv(file);
+  };
 
   const update = (k: keyof typeof empty) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -32,10 +48,15 @@ const JoinCrew: React.FC = () => {
       setError('Please add your name, phone and the role you are after.');
       return;
     }
+    if (!cv) {
+      setError('Please upload your CV so we can review your experience.');
+      return;
+    }
     setError('');
     setSending(true);
-    // Supabase connects here: insert into `job_applications`
-    // { name, phone, email, role, years, licence, message }
+    // Supabase connects here:
+    //   1. upload `cv` to Storage bucket `cvs` -> cv_path
+    //   2. insert into `job_applications` { name, phone, email, role, years, licence, message, cv_path }
     setTimeout(() => {
       setSending(false);
       setDone(true);
@@ -87,7 +108,7 @@ const JoinCrew: React.FC = () => {
           ) : (
             <form onSubmit={submit} noValidate className="space-y-4">
               <h3 className="text-2xl md:text-3xl font-bold oswald uppercase">Apply in 60 Seconds</h3>
-              <p className="text-sm text-gray-400 -mt-2">No CV needed. We'll call you for a yarn.</p>
+              <p className="text-sm text-gray-400 -mt-2">Takes a minute. Attach your CV and we'll be in touch.</p>
 
               <div>
                 <span className="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Role you're after *</span>
@@ -129,6 +150,59 @@ const JoinCrew: React.FC = () => {
                 </select>
               </div>
               <textarea className={`${input} min-h-[96px]`} placeholder="Anything else? Tickets, LBP, past jobs..." value={form.message} onChange={update('message')} aria-label="Message" />
+
+              {/* CV upload (required) */}
+              <div>
+                <span className="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Your CV *</span>
+                <input
+                  ref={fileRef}
+                  id="cv-upload"
+                  type="file"
+                  accept={CV_ACCEPT}
+                  className="sr-only"
+                  onChange={(e) => {
+                    pickCv(e.target.files?.[0]);
+                    e.target.value = '';
+                  }}
+                />
+                {cv ? (
+                  <div className="flex items-center gap-3 rounded-md border-2 border-[#F88913] bg-[#F88913]/10 px-4 py-3">
+                    <svg className="w-6 h-6 shrink-0 text-[#F88913]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-semibold">{cv.name}</span>
+                      <span className="block text-xs text-gray-400">{(cv.size / 1024 / 1024).toFixed(1)} MB</span>
+                    </span>
+                    <button type="button" onClick={() => setCv(null)} className="text-xs font-bold uppercase text-gray-300 hover:text-white" aria-label="Remove CV">
+                      Remove
+                    </button>
+                  </div>
+                ) : (
+                  <label
+                    htmlFor="cv-upload"
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setDragging(true);
+                    }}
+                    onDragLeave={() => setDragging(false)}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      setDragging(false);
+                      pickCv(e.dataTransfer.files?.[0]);
+                    }}
+                    className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-md border-2 border-dashed px-4 py-6 text-center transition-colors ${
+                      dragging ? 'border-[#F88913] bg-[#F88913]/10' : 'border-gray-600 hover:border-[#F88913]'
+                    }`}
+                  >
+                    <svg className="w-7 h-7 text-[#F88913]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4" />
+                    </svg>
+                    <span className="text-sm font-semibold">Upload your CV</span>
+                    <span className="text-xs text-gray-400">PDF, Word or a photo · max {CV_MAX_MB} MB</span>
+                  </label>
+                )}
+              </div>
 
               {error && <p className="text-sm text-red-400" role="alert">{error}</p>}
 
