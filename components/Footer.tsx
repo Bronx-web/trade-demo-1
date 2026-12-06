@@ -30,6 +30,7 @@ const Footer = forwardRef<HTMLElement>((props, ref) => {
               <li><Link to="/about" className="text-gray-400 hover:text-white transition-colors">About</Link></li>
               <li><Link to="/projects" className="text-gray-400 hover:text-white transition-colors">Projects</Link></li>
               <li><Link to="/booking" className="text-gray-400 hover:text-white transition-colors">Quote Calculator</Link></li>
+              <li><Link to="/careers" className="text-gray-400 hover:text-white transition-colors">Careers</Link></li>
             </ul>
           </div>
           <div>

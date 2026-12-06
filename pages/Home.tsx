@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { MASONRY_ASSETS, getAssetUrl } from '../constants/images';
 import FaqAccordion from '../components/FaqAccordion';
 import ParallaxHero from '../components/ParallaxHero';
-import JoinCrew from '../components/JoinCrew';
 import { StatsBar, Testimonials, QuoteCta } from '../components/HomePremium';
 
 const Home: React.FC = () => {
@@ -109,9 +108,6 @@ const Home: React.FC = () => {
 
       {/* Quote CTA */}
       <QuoteCta />
-
-      {/* Hiring */}
-      <JoinCrew />
 
       {/* FAQ */}
       <section className="py-16 md:py-24 bg-white">

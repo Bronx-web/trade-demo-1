@@ -1,28 +1,16 @@
 
 import React from 'react';
 import { MASONRY_ASSETS, getAssetUrl } from '../constants/images';
-import { useParallax } from '../hooks/useParallax';
+import PageHero from '../components/PageHero';
 
 const About: React.FC = () => {
-  const layer = useParallax({ bg: 0.3, copy: -0.1 });
-
   return (
     <div className="bg-white">
-      {/* Parallax page hero */}
-      <section className="relative h-[60vh] min-h-[420px] flex items-end overflow-hidden bg-gray-950 text-white">
-        <div ref={layer('bg')} className="absolute inset-x-0 -top-[8%] h-[120%] will-change-transform" aria-hidden="true">
-          <img src={getAssetUrl(MASONRY_ASSETS.premium.aboutBg)} alt="" className="w-full h-full object-cover hero-kenburns" />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-gray-950/95 via-gray-950/50 to-gray-950/20" aria-hidden="true" />
-        <div ref={layer('copy')} className="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12 pb-24 md:pb-28 text-center will-change-transform">
-          <h1 className="hero-rise text-5xl md:text-7xl font-bold oswald uppercase tracking-tight leading-none">
-            Our <span className="text-[#F88913]">Standard</span>
-          </h1>
-          <p className="hero-rise [animation-delay:.2s] mt-5 text-lg md:text-xl text-gray-300 font-light max-w-2xl mx-auto">
-            Licensed, verified and built right. Every wall, every joint, every time.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image={getAssetUrl(MASONRY_ASSETS.premium.aboutBg)}
+        title={<>Our <span className="text-[#F88913]">Standard</span></>}
+        subtitle="Licensed, verified and built right. Every wall, every joint, every time."
+      />
 
       <div className="relative z-20 flex justify-center">
         <div className="absolute -top-12 w-28 h-28 rounded-full bg-black/90 backdrop-blur-md shadow-xl ring-1 ring-white/10 flex items-center justify-center">

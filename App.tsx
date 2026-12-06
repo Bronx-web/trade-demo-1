@@ -1,6 +1,6 @@
 
-import React, { useRef } from 'react';
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { useEffect, useRef } from 'react';
+import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import NextStepBar from './components/NextStepBar';
@@ -8,6 +8,16 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
 import Booking from './pages/Booking';
+import Careers from './pages/Careers';
+
+// Start each page at the top on route change
+const ScrollToTop: React.FC = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
 
 const App: React.FC = () => {
   // Shared ref to track the footer element
@@ -15,6 +25,7 @@ const App: React.FC = () => {
 
   return (
     <Router>
+      <ScrollToTop />
       <div className="flex flex-col min-h-screen relative">
         <Navbar />
         <main className="flex-grow">
@@ -23,6 +34,7 @@ const App: React.FC = () => {
             <Route path="/about" element={<About />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/booking" element={<Booking />} />
+            <Route path="/careers" element={<Careers />} />
           </Routes>
         </main>
         
