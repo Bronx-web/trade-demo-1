@@ -24,9 +24,9 @@ const Navbar: React.FC = () => {
           <div className="flex items-center">
             <Link to="/" className="flex-shrink-0 flex items-center">
               <img
-                src={getAssetUrl(MASONRY_ASSETS.branding.logo)}
+                src={getAssetUrl(MASONRY_ASSETS.branding.logoNav)}
                 alt="Top Notch Brick and Block"
-                className="h-16 w-auto"
+                className="h-14 md:h-16 w-auto"
               />
             </Link>
           </div>

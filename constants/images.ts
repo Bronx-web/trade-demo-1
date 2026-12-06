@@ -19,6 +19,7 @@ const FALLBACK_PROJECT = 'https://images.unsplash.com/photo-1581094794329-c8112a
 export const MASONRY_ASSETS = {
   branding: {
     logo: 'images/topnotch/logo.png',
+    logoNav: 'images/topnotch/logo-tight.png', // cropped to the artwork so it reads larger in the navbar
     lbp: 'images/topnotch/lbp-round-white-trans.png',
     brickworks: 'images/topnotch/brickworks-logo.png',
   },
