@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, ArrowUpRight, Facebook } from 'lucide-react';
-import { BIZ, IMG, NAV } from '../../constants/west';
+import { BIZ, NAV } from '../../constants/west';
+import WestLogo from './WestLogo';
 
 /* ---------- small shared bits ---------- */
 
@@ -68,7 +69,7 @@ export const Header: React.FC = () => {
       </a>
       <div className="mx-auto max-w-7xl px-5 md:px-8 h-20 flex items-center justify-between gap-6">
         <Link to="/" className="flex items-center gap-3 shrink-0" aria-label={`${BIZ.short} home`}>
-          <img src={IMG.logoBlack} alt="" className="h-14 w-14 object-contain" />
+          <WestLogo className="h-14 w-auto" />
           <span className="hidden sm:block leading-none">
             <span className="block font-display text-xl tracking-wide uppercase">West Bricklaying</span>
             <span className="block text-[11px] uppercase tracking-[0.3em] text-ink/60 mt-1">Waikato · Est. {BIZ.established}</span>
@@ -182,7 +183,7 @@ export const Footer: React.FC = () => (
   <footer className="bg-black text-white/80">
     <div className="mx-auto max-w-7xl px-5 md:px-8 py-16 grid gap-12 md:grid-cols-[1.2fr_1fr_1fr]">
       <div>
-        <img src={IMG.logoWhite} alt={BIZ.name} className="h-28 w-28 object-contain" />
+        <WestLogo fg="#ffffff" bg="#000000" className="h-32 w-auto" />
         <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
           Brick, block and stone work for homes and builders across the {BIZ.region}. Est. {BIZ.established}.
         </p>
