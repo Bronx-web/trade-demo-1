@@ -49,3 +49,11 @@ h1, h2, h3, .oswald {
   max-height: 400px;
   opacity: 1;
 }
+
+/* West Bricklaying preview: small uppercase eyebrow labels */
+.w-eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+.font-display { font-weight: 600; }

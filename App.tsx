@@ -1,17 +1,16 @@
-
-import React, { useRef, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import NextStepBar from './components/NextStepBar';
-import Home from './pages/Home';
-import About from './pages/About';
-import Projects from './pages/Projects';
-import Booking from './pages/Booking';
-import Privacy from './pages/Privacy';
+import { Header, Footer, PreviewStrip } from './components/west/Layout';
+import Home from './pages/west/Home';
+import About from './pages/west/About';
+import Services from './pages/west/Services';
+import Projects from './pages/west/Projects';
+import Contact from './pages/west/Contact';
 
-// BrowserRouter keeps scroll position across route changes — reset to top like
-// a normal multi-page site.
+// West Bricklaying Waikato preview: StackUp-style editorial layout
+// (see memory: stackup-brick-design-reference). Template pages under pages/
+// are unused on this branch.
+
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -20,33 +19,25 @@ const ScrollToTop: React.FC = () => {
   return null;
 };
 
-const App: React.FC = () => {
-  // Shared ref to track the footer element
-  const footerRef = useRef<HTMLElement>(null);
-
-  return (
-    <Router>
-      <ScrollToTop />
-      <div className="flex flex-col min-h-screen relative">
-        <Navbar />
-        <main className="flex-grow">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/booking" element={<Booking />} />
-            <Route path="/privacy" element={<Privacy />} />
-          </Routes>
-        </main>
-
-        {/* Pass the ref to Footer so we know when it's on screen */}
-        <Footer ref={footerRef} />
-
-        {/* The bar that slides up when Footer ref enters the viewport */}
-        <NextStepBar footerRef={footerRef} />
-      </div>
-    </Router>
-  );
-};
+const App: React.FC = () => (
+  <Router>
+    <ScrollToTop />
+    <div className="flex flex-col min-h-screen bg-white text-ink">
+      <PreviewStrip />
+      <Header />
+      <main id="main" className="flex-grow">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
+  </Router>
+);
 
 export default App;

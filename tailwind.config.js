@@ -7,7 +7,16 @@ export default {
     './pages/**/*.{ts,tsx}',
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        ink: '#141414',
+        paper: '#f3f1ec',
+        line: '#dedad2',
+      },
+      fontFamily: {
+        display: ['Oswald', 'sans-serif'],
+      },
+    },
   },
   plugins: [require('tailwindcss-animate')],
 };
