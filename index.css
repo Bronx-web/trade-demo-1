@@ -79,12 +79,6 @@ h1, h2, h3, .oswald {
 @keyframes w-rise {
   to { opacity: 1; transform: none; }
 }
-/* Slide progress bar */
-.w-progress { animation: w-progress 6s linear forwards; transform-origin: left; }
-@keyframes w-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
 /* Scroll reveal (components/west/Motion.tsx) */
 .w-reveal {
   opacity: 0;
@@ -92,11 +86,9 @@ h1, h2, h3, .oswald {
   transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .w-reveal.is-in { opacity: 1; transform: none; }
-/* Work strip marquee: slower than the template default */
-.w-marquee { animation-duration: 45s; }
 @media (prefers-reduced-motion: reduce) {
   .w-slide, .w-reveal { transition: none; }
-  .w-slide.is-on img, .w-progress { animation: none; }
+  .w-slide.is-on img { animation: none; }
   .w-rise { animation: none; opacity: 1; transform: none; }
   .w-reveal { opacity: 1; transform: none; }
 }

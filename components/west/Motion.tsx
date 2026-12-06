@@ -48,8 +48,9 @@ export const Reveal: React.FC<{
   );
 };
 
-/** Returns a ref; the element is translated by scrollY * speed while on screen. */
-export function useParallax<T extends HTMLElement>(speed = 0.3) {
+/** Returns a ref; the element is translated by scrollY * speed while on screen,
+ *  and optionally faded out over `fadeOver` x viewport height of scrolling. */
+export function useParallax<T extends HTMLElement>(speed = 0.3, fadeOver = 0) {
   const ref = useRef<T>(null);
   useEffect(() => {
     const el = ref.current;
@@ -58,7 +59,10 @@ export function useParallax<T extends HTMLElement>(speed = 0.3) {
     const update = () => {
       frame = 0;
       const y = window.scrollY;
-      if (y < window.innerHeight * 1.5) el.style.transform = `translate3d(0, ${y * speed}px, 0)`;
+      if (y > window.innerHeight * 1.5) return;
+      el.style.transform = `translate3d(0, ${y * speed}px, 0)`;
+      // fadeOver: fraction of the viewport height over which the element fades out
+      if (fadeOver) el.style.opacity = String(Math.max(0, 1 - y / (window.innerHeight * fadeOver)));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -69,6 +73,6 @@ export function useParallax<T extends HTMLElement>(speed = 0.3) {
       window.removeEventListener('scroll', onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [speed]);
+  }, [speed, fadeOver]);
   return ref;
 }

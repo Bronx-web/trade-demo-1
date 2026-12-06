@@ -31,14 +31,15 @@ export const Button: React.FC<{
   href?: string;
   children: React.ReactNode;
   variant?: 'dark' | 'light' | 'outline-light' | 'outline-dark';
-}> = ({ to, href, children, variant = 'dark' }) => {
+  className?: string;
+}> = ({ to, href, children, variant = 'dark', className = '' }) => {
   const styles = {
     dark: 'bg-ink text-white hover:bg-black',
     light: 'bg-white text-ink hover:bg-paper',
     'outline-light': 'border border-white/60 text-white hover:bg-white hover:text-ink',
     'outline-dark': 'border border-ink text-ink hover:bg-ink hover:text-white',
   }[variant];
-  const cls = `inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.12em] transition-colors ${styles}`;
+  const cls = `inline-flex items-center justify-center gap-2 ${className} px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.12em] transition-colors ${styles}`;
   if (to) return <Link to={to} className={cls}>{children}</Link>;
   return (
     <a href={href} className={cls} {...(href?.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>
@@ -143,7 +144,7 @@ export const PageHero: React.FC<{ line1: string; line2: string; tagline: string[
   <section className="relative h-[62vh] min-h-[420px] max-h-[640px] bg-ink overflow-hidden">
     <img src={img} alt="" className="absolute inset-0 w-full h-full object-cover opacity-70" style={{ objectPosition: position }} />
     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
-    <div className="relative h-full mx-auto max-w-7xl px-5 md:px-8 flex flex-col justify-end pb-14 md:pb-20">
+    <div className="relative h-full mx-auto max-w-7xl px-5 md:px-8 flex flex-col justify-end pb-14 md:pb-20 text-center md:text-left">
       <SlashLine parts={tagline} light />
       <h1 className="mt-4 font-display uppercase text-white leading-[0.9] text-6xl sm:text-7xl md:text-8xl">
         {line1}
@@ -158,16 +159,16 @@ export const PageHero: React.FC<{ line1: string; line2: string; tagline: string[
 
 export const CtaBand: React.FC<{ heading: string; cta?: string }> = ({ heading, cta = 'Get in touch' }) => (
   <section className="bg-ink text-white">
-    <div className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-[1fr_auto] gap-10 items-end">
+    <div className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-[1fr_auto] gap-10 items-end text-center md:text-left">
       <div>
         <Eyebrow light>Free quotes · {BIZ.areas.join(' · ')}</Eyebrow>
         <h2 className="mt-4 font-display uppercase text-5xl md:text-7xl leading-[0.95]">{heading}</h2>
       </div>
-      <div className="flex flex-wrap gap-3">
-        <Button to="/contact" variant="light">
+      <div className="flex flex-col sm:flex-row gap-3">
+        <Button to="/contact" variant="light" className="w-full sm:w-auto">
           {cta} <Arrow />
         </Button>
-        <Button href={BIZ.phoneHref} variant="outline-light">
+        <Button href={BIZ.phoneHref} variant="outline-light" className="w-full sm:w-auto">
           <Phone className="w-4 h-4" /> {BIZ.phoneDisplay}
         </Button>
       </div>
@@ -179,8 +180,8 @@ export const CtaBand: React.FC<{ heading: string; cta?: string }> = ({ heading, 
 
 export const Footer: React.FC = () => (
   <footer className="bg-black text-white/80">
-    <div className="mx-auto max-w-7xl px-5 md:px-8 py-16 grid gap-12 md:grid-cols-[1.2fr_1fr_1fr]">
-      <div>
+    <div className="mx-auto max-w-7xl px-6 md:px-8 py-14 md:py-16 grid gap-10 md:gap-12 md:grid-cols-[1.2fr_1fr_1fr] text-center md:text-left">
+      <div className="flex flex-col items-center md:items-start">
         <WestLogo fg="#ffffff" bg="#000000" className="h-32 w-auto" />
         <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
           Brick, block and stone work for homes and builders across the {BIZ.region}. Est. {BIZ.established}.
@@ -188,7 +189,21 @@ export const Footer: React.FC = () => (
       </div>
       <div>
         <Eyebrow light>Contact</Eyebrow>
-        <ul className="mt-4 space-y-2 text-sm">
+        {/* mobile: big tap targets */}
+        <div className="mt-4 grid gap-3 md:hidden">
+          <a href={BIZ.phoneHref} className="flex items-center justify-center gap-2 bg-white text-ink py-3.5 text-sm font-semibold uppercase tracking-[0.12em]">
+            <Phone className="w-4 h-4" /> {BIZ.phoneDisplay}
+          </a>
+          <div className="grid grid-cols-2 gap-3">
+            <a href={BIZ.whatsappHref} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 border border-white/30 py-3 text-sm">
+              WhatsApp
+            </a>
+            <a href={BIZ.facebookHref} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 border border-white/30 py-3 text-sm">
+              <Facebook className="w-4 h-4" /> Facebook
+            </a>
+          </div>
+        </div>
+        <ul className="mt-4 space-y-2 text-sm hidden md:block">
           <li><a href={BIZ.phoneHref} className="hover:text-white">{BIZ.phoneDisplay}</a></li>
           <li><a href={BIZ.whatsappHref} target="_blank" rel="noreferrer" className="hover:text-white">WhatsApp</a></li>
           <li>
@@ -200,7 +215,7 @@ export const Footer: React.FC = () => (
       </div>
       <div>
         <Eyebrow light>Site</Eyebrow>
-        <ul className="mt-4 space-y-2 text-sm">
+        <ul className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm md:block md:space-y-2">
           {NAV.map((l) => (
             <li key={l.to}><Link to={l.to} className="hover:text-white">{l.label}</Link></li>
           ))}
@@ -208,7 +223,7 @@ export const Footer: React.FC = () => (
       </div>
     </div>
     <div className="border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-5 md:px-8 py-6 flex flex-col md:flex-row gap-2 justify-between text-xs text-white/50">
+      <div className="mx-auto max-w-7xl px-5 md:px-8 py-6 flex flex-col md:flex-row gap-1 md:gap-2 justify-between text-center md:text-left text-xs text-white/50">
         <p>© {new Date().getFullYear()} {BIZ.name}</p>
         <p>{BIZ.base} · {BIZ.region} · New Zealand</p>
       </div>

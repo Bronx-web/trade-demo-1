@@ -27,7 +27,7 @@ const Projects: React.FC = () => {
       <PageHero line1="Selected" line2="work." tagline={['New builds', 'Feature brick', 'Repairs']} img={IMG.blackHome2} position="50% 60%" />
 
       <section className="mx-auto max-w-7xl px-5 md:px-8 py-16 md:py-24">
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+        <div className="flex flex-wrap justify-center md:justify-start gap-2" role="tablist" aria-label="Filter projects">
           {FILTERS.map((f) => (
             <button
               key={f}

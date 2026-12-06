@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Phone, Star } from 'lucide-react';
-import { BIZ, IMG, SERVICES, FEATURED, REVIEWS, PILLARS, PROJECTS } from '../../constants/west';
+import { BIZ, IMG, SERVICES, FEATURED, REVIEWS, PILLARS } from '../../constants/west';
 import { Arrow, Button, CtaBand, Eyebrow, SlashLine } from '../../components/west/Layout';
 import { Reveal, prefersReducedMotion, useParallax } from '../../components/west/Motion';
 
@@ -15,9 +15,6 @@ const HERO_SLIDES = [
 ];
 const SLIDE_MS = 6000;
 
-// Thumbnails for the auto-scrolling work strip under the hero.
-const STRIP = PROJECTS.slice(0, 12);
-
 const Home: React.FC = () => {
   const [slide, setSlide] = useState(0);
   const f = FEATURED[slide];
@@ -29,12 +26,13 @@ const Home: React.FC = () => {
     const t = window.setTimeout(() => setHero((h) => (h + 1) % HERO_SLIDES.length), SLIDE_MS);
     return () => window.clearTimeout(t);
   }, [hero]);
-  const parallax = useParallax<HTMLDivElement>(0.35);
-  const cur = HERO_SLIDES[hero];
+  // image drifts slower than the page; text lifts away faster and fades out
+  const parallax = useParallax<HTMLDivElement>(0.4);
+  const textParallax = useParallax<HTMLDivElement>(-0.25, 0.55);
 
   return (
     <>
-      {/* 1. Hero: crossfading work slideshow with Ken Burns zoom + scroll parallax */}
+      {/* 1. Hero: crossfading work slideshow with slow zoom; image and text parallax on scroll */}
       <section className="relative h-[calc(100svh-7rem)] min-h-[520px] bg-ink overflow-hidden">
         <div ref={parallax} className="absolute inset-0 will-change-transform">
           {HERO_SLIDES.map((s, i) => (
@@ -51,7 +49,10 @@ const Home: React.FC = () => {
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/10" />
 
-        <div className="relative h-full mx-auto max-w-7xl px-5 md:px-8 flex flex-col justify-end pb-8 md:pb-16">
+        <div
+          ref={textParallax}
+          className="relative h-full mx-auto max-w-7xl px-5 md:px-8 flex flex-col justify-end items-center md:items-start text-center md:text-left pb-12 md:pb-20 will-change-transform"
+        >
           <div className="hidden sm:block">
             <SlashLine parts={['Bricklaying', BIZ.base, BIZ.region]} light />
           </div>
@@ -61,61 +62,31 @@ const Home: React.FC = () => {
               Built solid.
             </span>
           </h1>
-          <div className="mt-6 md:mt-8 grid md:grid-cols-[1fr_auto] gap-6 md:gap-8 items-end">
+          <div className="mt-7 md:mt-8 w-full grid md:grid-cols-[1fr_auto] gap-6 md:gap-8 items-end">
             <p className="hidden sm:block max-w-lg text-white/85 text-lg leading-relaxed">
               Brick, block and stone work across the {BIZ.region}. Trade-qualified, Master Brick & Blocklayers member, laying
               since {BIZ.established}.
             </p>
-            <div className="flex gap-3">
-              <Button to="/projects" variant="light">
-                See the work <Arrow />
+            <div className="grid grid-cols-2 sm:flex gap-3 w-full sm:w-auto">
+              <Button to="/projects" variant="light" className="px-3 sm:px-6">
+                <span className="sm:hidden">Our work</span>
+                <span className="hidden sm:inline">See the work</span> <Arrow />
               </Button>
-              <Button href={BIZ.phoneHref} variant="outline-light">
+              <Button href={BIZ.phoneHref} variant="outline-light" className="px-3 sm:px-6">
                 <Phone className="w-4 h-4" /> <span className="sm:hidden">Call</span>
                 <span className="hidden sm:inline">{BIZ.phoneDisplay}</span>
               </Button>
             </div>
           </div>
-
-          {/* current project caption + progress */}
-          <div className="mt-6 md:mt-10 flex items-center gap-4 text-white">
-            <p key={hero} className="text-[11px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.2em] text-white/80 animate-in fade-in duration-700 truncate">
-              {cur.title}<span className="hidden sm:inline"> · {cur.place}</span>
-            </p>
-            <div className="ml-auto flex gap-1.5 shrink-0">
-              {HERO_SLIDES.map((s, i) => (
-                <button
-                  key={s.img}
-                  onClick={() => setHero(i)}
-                  aria-label={`Show ${s.title}`}
-                  className="relative h-[3px] w-4 sm:w-10 bg-white/30 overflow-hidden"
-                >
-                  {i === hero && <span key={hero} className="w-progress absolute inset-0 bg-white" />}
-                  {i < hero && <span className="absolute inset-0 bg-white" />}
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
-      </section>
-
-      {/* Work strip: auto-scrolling thumbnails */}
-      <section className="bg-ink py-3 overflow-hidden" aria-label="Recent work">
-        <Link to="/projects" className="marquee-track w-marquee gap-3">
-          {[...STRIP, ...STRIP].map((p, i) => (
-            <div key={i} className="relative h-24 w-36 sm:h-32 sm:w-48 shrink-0 overflow-hidden" aria-hidden={i >= STRIP.length}>
-              <img src={p.img} alt={i < STRIP.length ? p.title : ''} loading="lazy" className="w-full h-full object-cover" />
-            </div>
-          ))}
-        </Link>
       </section>
 
       {/* Rating strip */}
       <section className="border-b border-line">
-        <div className="mx-auto max-w-7xl px-5 md:px-8 py-5 flex flex-wrap gap-x-10 gap-y-2 items-center text-sm">
-          <span className="flex items-center gap-2">
+        <div className="mx-auto max-w-7xl px-5 md:px-8 py-6 flex flex-col md:flex-row md:flex-wrap gap-x-10 gap-y-2 items-center text-center text-sm">
+          <span className="flex flex-col md:flex-row items-center gap-1 md:gap-2">
             <span className="flex text-ink">{[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}</span>
-            <strong>{BIZ.ratings.google.score}</strong> on Google ({BIZ.ratings.google.count} reviews)
+            <span><strong>{BIZ.ratings.google.score}</strong> on Google ({BIZ.ratings.google.count} reviews)</span>
           </span>
           <span><strong>{BIZ.ratings.builderscrack.score}</strong> on Builderscrack ({BIZ.ratings.builderscrack.count} reviews)</span>
           <span className="text-ink/60">Master Brick & Blocklayers member</span>
@@ -128,7 +99,7 @@ const Home: React.FC = () => {
         <Reveal className="aspect-[4/5] overflow-hidden bg-paper">
           <img src={IMG.redGable} alt="Red clay brick gable and pillar" className="w-full h-full object-cover" loading="lazy" />
         </Reveal>
-        <Reveal delay={120}>
+        <Reveal delay={120} className="text-center md:text-left">
           <Eyebrow>Our standard</Eyebrow>
           <h2 className="mt-4 font-display uppercase text-5xl md:text-6xl leading-[0.95]">
             Every course
@@ -155,7 +126,7 @@ const Home: React.FC = () => {
       {/* 3. Services */}
       <section className="bg-paper">
         <div className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-6 text-center md:text-left">
             <div>
               <Eyebrow>What we do</Eyebrow>
               <Reveal><h2 className="mt-4 font-display uppercase text-5xl md:text-6xl leading-[0.95]">Brick. Block. Stone.</h2></Reveal>
@@ -171,7 +142,7 @@ const Home: React.FC = () => {
                 <div className="aspect-[4/5] overflow-hidden">
                   <img src={s.img} alt={s.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
-                <div className="p-6">
+                <div className="p-6 text-center md:text-left">
                   <h3 className="font-display uppercase text-2xl">{s.title}</h3>
                   <p className="mt-2 text-sm text-ink/70 leading-relaxed">{s.line}</p>
                   <p className="mt-4 text-xs uppercase tracking-[0.14em]">
@@ -187,7 +158,7 @@ const Home: React.FC = () => {
 
       {/* 4. Featured projects */}
       <section className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-6 text-center md:text-left">
           <div>
             <Eyebrow>Featured work</Eyebrow>
             <h2 className="mt-4 font-display uppercase text-5xl md:text-6xl leading-[0.95]">Recent builds.</h2>
@@ -210,7 +181,7 @@ const Home: React.FC = () => {
             <div className="aspect-[4/3] md:aspect-auto md:h-[360px] overflow-hidden bg-paper">
               <img src={f.detail} alt={`${f.title}, detail`} className="w-full h-full object-cover" />
             </div>
-            <div>
+            <div className="text-center md:text-left">
               <p className="text-xs uppercase tracking-[0.2em] text-ink/50">Featured project</p>
               <h3 className="mt-2 font-display uppercase text-3xl">{f.title}</h3>
               <p className="mt-2 text-ink/70">{f.note}</p>
@@ -229,7 +200,7 @@ const Home: React.FC = () => {
         <div className="absolute inset-0 bg-black/40" />
         <div className="relative mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-3 gap-10">
           {PILLARS.map((p, i) => (
-            <Reveal key={p.title} delay={i * 120} className="border-t border-white/40 pt-6">
+            <Reveal key={p.title} delay={i * 120} className="border-t border-white/40 pt-6 text-center md:text-left">
               <h3 className="font-display uppercase text-4xl">{p.title}</h3>
               <p className="mt-3 text-white/75">{p.body}</p>
             </Reveal>
@@ -240,11 +211,13 @@ const Home: React.FC = () => {
       {/* 6. Reviews */}
       <section className="bg-paper">
         <div className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28">
+          <div className="text-center md:text-left">
           <Eyebrow>What clients say</Eyebrow>
           <h2 className="mt-4 font-display uppercase text-5xl md:text-6xl leading-[0.95]">Word gets around.</h2>
+          </div>
           <div className="mt-12 grid md:grid-cols-3 gap-6">
             {REVIEWS.map((r, i) => (
-              <Reveal as="figure" key={r.who} delay={i * 120} className="bg-white p-8 flex flex-col">
+              <Reveal as="figure" key={r.who} delay={i * 120} className="bg-white p-8 flex flex-col items-center md:items-start text-center md:text-left">
                 <span className="flex text-ink">{[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}</span>
                 <blockquote className="mt-5 text-lg leading-relaxed flex-1">“{r.quote}”</blockquote>
                 <figcaption className="mt-6 text-sm text-ink/60">

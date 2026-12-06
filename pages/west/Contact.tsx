@@ -33,11 +33,13 @@ const Contact: React.FC = () => {
 
       <section className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28 grid lg:grid-cols-[1fr_1.1fr] gap-16">
         <div>
+          <div className="text-center md:text-left">
           <Eyebrow>Get in touch</Eyebrow>
           <h2 className="mt-4 font-display uppercase text-5xl md:text-6xl leading-[0.95]">Call, text or send the details.</h2>
           <p className="mt-6 text-lg leading-relaxed text-ink/75">
             Send a few details and a photo or plans if you have them. {BIZ.owner} will come back to you with a free quote.
           </p>
+          </div>
           <ul className="mt-10 divide-y divide-line border-y border-line">
             {blocks.map(({ icon: Icon, label, value, href }) => (
               <li key={label} className="py-5 flex items-center gap-5">
@@ -58,8 +60,8 @@ const Contact: React.FC = () => {
         </div>
 
         <form onSubmit={submit} className="bg-paper p-6 md:p-10 self-start">
-          <p className="font-display uppercase text-3xl">Quote request</p>
-          <p className="mt-2 text-sm text-ink/60">Sends straight to {BIZ.owner} on WhatsApp.</p>
+          <p className="font-display uppercase text-3xl text-center md:text-left">Quote request</p>
+          <p className="mt-2 text-sm text-ink/60 text-center md:text-left">Sends straight to {BIZ.owner} on WhatsApp.</p>
           <div className="mt-8 grid gap-4">
             <label className="grid gap-2 text-sm">
               Name
