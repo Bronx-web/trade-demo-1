@@ -14,6 +14,10 @@ type Sector = 'residential' | 'commercial';
 
 const ACCENT = '#F88913';
 
+// DEMO: BRICK_RATES are example rates, not the client's real pricing.
+// Set to false once real rates are in constants.ts.
+const DEMO_PRICING = true;
+
 const SECTORS: { value: Sector; title: string; sub: string; icon: string }[] = [
   { value: 'residential', title: 'Residential', sub: 'Private homeowner / renovation', icon: '🏡' },
   { value: 'commercial', title: 'Commercial', sub: 'Builder, developer or business', icon: '🏢' },
@@ -141,6 +145,16 @@ const QuoteWizard: React.FC<Props> = ({ onBookCall }) => {
           <p className="text-gray-600 mt-2">We'll call you on {details.phone} to confirm details and lock in a site visit.</p>
         </div>
 
+        {DEMO_PRICING && (
+          <div className="mt-6 flex items-start gap-3 rounded-lg border-2 border-dashed border-[#F88913] bg-[#F88913]/5 p-4 text-left" role="note">
+            <span className="shrink-0 rounded bg-[#F88913] px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-white">Demo</span>
+            <p className="text-sm text-gray-700">
+              <strong>This is an example estimate.</strong> It uses sample rates to show how the calculator works.
+              Your own prices per m² get added when we build your site for real.
+            </p>
+          </div>
+        )}
+
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
           <div className="space-y-3 text-sm md:text-base">
             <Row label="Project" value={`${sector === 'commercial' ? 'Commercial' : 'Residential'} · ${SERVICES.find((s) => s.value === service)?.title}`} />
@@ -150,7 +164,7 @@ const QuoteWizard: React.FC<Props> = ({ onBookCall }) => {
             <Row label="GST (15%)" value={formatCurrency(estimate.gst)} />
           </div>
           <div className="text-center bg-gray-900 text-white rounded-xl p-6">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#FFA43D]">Ballpark Estimate</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#FFA43D]">{DEMO_PRICING ? 'Example Estimate' : 'Ballpark Estimate'}</p>
             <p className="text-4xl md:text-5xl font-bold oswald mt-1">{formatCurrency(estimate.total)}</p>
             <p className="text-xs text-gray-400 mt-2">incl. GST · fixed price after site inspection</p>
           </div>
