@@ -58,7 +58,9 @@ const Navbar: React.FC = () => {
           <div className="md:hidden flex items-center gap-2">
             <Link
               to="/careers"
-              className="rounded-full border-2 border-[#F88913] px-3 py-1 text-xs font-bold uppercase text-[#F88913]"
+              className={`rounded-full border-2 border-[#F88913] px-3 py-1 text-xs font-bold uppercase ${
+                isActive('/careers') ? 'bg-[#F88913] text-white' : 'text-[#F88913]'
+              }`}
             >
               Hiring
             </Link>

@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
+import { MASONRY_ASSETS, getAssetUrl } from '../constants/images';
 
 /**
  * "Join Our Crew" recruitment section with a short job application form.
  * Bricklaying firms struggle to find good tradespeople, so this gives
- * applicants a direct line in. Lives on the Careers page (/careers).
+ * applicants a direct line in. Full-page section on the Careers page (/careers).
  */
 
 const ROLES = ['Qualified Bricklayer', 'Blocklayer', 'Apprentice', 'Labourer'];
@@ -45,31 +46,34 @@ const JoinCrew: React.FC = () => {
     'w-full rounded-md border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-[#F88913] focus:ring-2 focus:ring-[#F88913]/30 focus:outline-none transition';
 
   return (
-    <section className="py-16 md:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        {/* Pitch */}
-        <div className="lg:col-span-5 lg:sticky lg:top-28">
-          <h2 className="text-3xl md:text-4xl font-bold oswald uppercase text-gray-900 leading-tight">Why Work With Us</h2>
-          <p className="mt-4 text-gray-600 text-lg">
-            We're a tight crew that builds homes and commercial projects across Canterbury. Show up, work hard, and
-            we'll look after you.
-          </p>
-          <ul className="mt-8 space-y-4">
-            {PERKS.map((p) => (
-              <li key={p} className="flex items-start gap-4 text-gray-800">
-                <span className="mt-0.5 w-7 h-7 shrink-0 rounded-full bg-[#F88913]/10 flex items-center justify-center">
-                  <svg className="w-4 h-4 text-[#F88913]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <section className="relative bg-gray-950 text-white overflow-hidden">
+      <div className="grid lg:grid-cols-2 lg:min-h-[calc(100vh-5rem)]">
+        {/* Photo + pitch */}
+        <div className="relative min-h-[420px] lg:min-h-full">
+          <img src={getAssetUrl(MASONRY_ASSETS.premium.crew)} alt="Brick crew on site" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+          <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-gray-950 via-gray-950/80 to-gray-950/30" />
+          <div className="relative h-full flex flex-col justify-end p-8 md:p-12 lg:p-16">
+            <h1 className="text-4xl md:text-6xl font-bold oswald uppercase leading-[0.95]">
+              Join Our <span className="text-[#F88913]">Crew</span>
+            </h1>
+            <p className="mt-4 text-gray-300 max-w-md">
+              Good brickies are hard to find. If you take pride in straight lines and clean sites, we want to hear from you.
+            </p>
+            <ul className="mt-6 space-y-2.5">
+              {PERKS.map((p) => (
+                <li key={p} className="flex items-start gap-3 text-gray-200">
+                  <svg className="w-5 h-5 mt-0.5 shrink-0 text-[#F88913]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
                   </svg>
-                </span>
-                <span className="font-medium">{p}</span>
-              </li>
-            ))}
-          </ul>
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         {/* Form */}
-        <div className="lg:col-span-7 rounded-2xl bg-gray-900 text-white shadow-2xl p-6 md:p-10">
+        <div className="p-6 md:p-12 lg:p-16 bg-gray-900">
           {done ? (
             <div className="h-full flex flex-col items-center justify-center text-center wiz-in py-12">
               <div className="w-16 h-16 rounded-full bg-[#F88913]/15 flex items-center justify-center mb-4">
