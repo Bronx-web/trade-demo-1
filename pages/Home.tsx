@@ -3,45 +3,15 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MASONRY_ASSETS, getAssetUrl } from '../constants/images';
 import FaqAccordion from '../components/FaqAccordion';
+import ParallaxHero from '../components/ParallaxHero';
+import JoinCrew from '../components/JoinCrew';
 import { StatsBar, Testimonials, QuoteCta } from '../components/HomePremium';
 
 const Home: React.FC = () => {
   return (
     <div>
-      {/* Hero Section */}
-      <section className="relative h-[85vh] md:h-[80vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={getAssetUrl(MASONRY_ASSETS.hero.main)}
-            alt="Brick wall craftsmanship"
-            className="w-full h-full object-cover brightness-[0.50]"
-            onError={(e) => {
-              // Safety fallback if local image fails
-              (e.target as HTMLImageElement).src = 'https://images.pexels.com/photos/11236546/pexels-photo-11236546.jpeg';
-            }}
-          />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-white w-full pb-12">
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold oswald leading-[1.1] mb-4">
-            BUILT TO LAST <br />
-            <span className="bg-[#F88913] inline-block px-3 py-1 mt-2">ONE BRICK AT A TIME</span>
-          </h1>
-          <p className="mt-4 text-lg md:text-2xl font-light max-w-2xl text-gray-200">
-            Delivering Precision Brick & Block For Residential & Commercial Builds in Chritchurch.
-          </p>
-          {/* <p className="mt-4 text-base md:text-lg font-semibold text-[#F88913] italic">
-            Building a better world, one brick at a time.
-          </p> */}
-          <div className="mt-[12.5rem] flex flex-col sm:flex-row gap-4">
-            <Link to="/booking" className="inline-block bg-[#F88913] hover:bg-[#FFA43D] text-white px-8 py-4 text-center rounded-sm font-bold oswald tracking-wider transition-all transform hover:scale-[1.02] active:scale-95">
-              USE QUOTE CALCULATOR
-            </Link>
-            <Link to="/projects" className="inline-block bg-white hover:bg-gray-100 text-gray-900 px-8 py-4 text-center rounded-sm font-bold oswald tracking-wider transition-all transform hover:scale-[1.02] active:scale-95">
-              VIEW RECENT WORK
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Parallax Hero */}
+      <ParallaxHero />
 
       {/* Trust stats (overlaps hero) */}
       <StatsBar />
@@ -140,6 +110,9 @@ const Home: React.FC = () => {
 
       {/* Quote CTA */}
       <QuoteCta />
+
+      {/* Hiring */}
+      <JoinCrew />
 
       {/* FAQ */}
       <section className="py-16 md:py-24 bg-white">

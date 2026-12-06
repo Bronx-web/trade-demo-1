@@ -33,7 +33,16 @@
     .snap-track { scrollbar-width: none; }
     .snap-track::-webkit-scrollbar { display: none; }
 
+    /* Parallax hero entrance + ambient motion */
+    @keyframes heroRise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+    .hero-rise { animation: heroRise .9s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
+    .hero-kenburns { animation: kenburns 2.4s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes scrollcue { 0%,100% { transform: scaleY(.4); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } }
+    .hero-scrollcue { animation: scrollcue 1.8s ease-in-out infinite; }
+
     @media (prefers-reduced-motion: reduce) {
+      .hero-rise, .hero-kenburns, .hero-scrollcue { animation: none; }
       .wiz-in { animation: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }

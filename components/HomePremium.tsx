@@ -152,6 +152,8 @@ export const Testimonials: React.FC = () => {
             <span className="text-sm font-semibold text-gray-600">5.0 from local homeowners & builders</span>
           </div>
         </div>
+        {/* DEMO ONLY: remove this note once real reviews replace TESTIMONIALS */}
+        <p className="-mt-8 mb-8 text-xs italic text-gray-400">Example reviews. Your real Google reviews will go here.</p>
 
         <div
           ref={trackRef}

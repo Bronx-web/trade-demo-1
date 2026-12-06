@@ -75,6 +75,15 @@ export const MASONRY_ASSETS = {
       fallback: 'https://images.unsplash.com/photo-1634733988138-bf2c3a2a13fa?auto=format&fit=crop&q=80&w=800'
     },
   ],
+  // Parallax hero + hiring section. DEMO ONLY: Terca project photos from
+  // brickandco.nz/terca-projects, used with verbal OK for the preview.
+  // Swap for the client's own job photos before launch.
+  premium: {
+    heroBg: 'images/terca/hero-dusk-house.jpg',
+    floatA: 'images/terca/brick-closeup.jpg',
+    floatB: 'images/terca/apartments.jpg',
+    crew: 'images/terca/on-site.jpg',
+  },
   misc: {
     worker: 'images/topnotch/work-4.jpg', // Local asset
     placeholder: FALLBACK_PROJECT,

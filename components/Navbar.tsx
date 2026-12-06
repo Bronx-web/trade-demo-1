@@ -1,11 +1,23 @@
 
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { MASONRY_ASSETS, getAssetUrl } from '../constants/images';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+
+  // "We're Hiring" jumps to the Join Our Crew section on Home (HashRouter, so no #anchor URLs)
+  const goToHiring = () => {
+    setIsOpen(false);
+    const scroll = () => document.getElementById('join-crew')?.scrollIntoView({ behavior: 'smooth' });
+    if (location.pathname === '/') scroll();
+    else {
+      navigate('/');
+      setTimeout(scroll, 150);
+    }
+  };
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -44,9 +56,23 @@ const Navbar: React.FC = () => {
                 {link.name}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={goToHiring}
+              className="inline-flex items-center gap-2 rounded-full border-2 border-[#F88913] px-4 py-1.5 text-sm font-bold uppercase tracking-wide text-[#F88913] hover:bg-[#F88913] hover:text-white transition-colors"
+            >
+              <span className="w-2 h-2 rounded-full bg-[#F88913] animate-pulse" /> We're Hiring
+            </button>
           </div>
 
-          <div className="md:hidden flex items-center">
+          <div className="md:hidden flex items-center gap-2">
+            <button
+              type="button"
+              onClick={goToHiring}
+              className="rounded-full border-2 border-[#F88913] px-3 py-1 text-xs font-bold uppercase text-[#F88913]"
+            >
+              Hiring
+            </button>
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none"
@@ -81,6 +107,13 @@ const Navbar: React.FC = () => {
                 {link.name}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={goToHiring}
+              className="block w-full text-left px-3 py-2 rounded-md text-base font-bold text-[#F88913] hover:bg-orange-50"
+            >
+              We're Hiring: Join Our Crew
+            </button>
           </div>
         </div>
       )}
