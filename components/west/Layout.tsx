@@ -81,7 +81,7 @@ export const Header: React.FC = () => {
           <SiteLogo className="h-14 w-auto" />
           <span className="hidden sm:block leading-none">
             <span className="block font-display text-xl tracking-wide uppercase">{BIZ.short}</span>
-            <span className="block text-[11px] uppercase tracking-[0.3em] text-ink/60 mt-1">{BIZ.region} · Est. {BIZ.established}</span>
+            <span className="block text-[11px] uppercase tracking-[0.3em] text-ink/60 mt-1">{BIZ.region}{BIZ.established ? ` · Est. ${BIZ.established}` : ''}</span>
           </span>
         </Link>
 
@@ -203,23 +203,27 @@ export const Footer: React.FC = () => (
           <a href={BIZ.phoneHref} className="flex items-center justify-center gap-2 bg-white text-ink py-3.5 text-sm font-semibold uppercase tracking-[0.12em]">
             <Phone className="w-4 h-4" /> {BIZ.phoneDisplay}
           </a>
-          <div className="grid grid-cols-2 gap-3">
+          <div className={`grid gap-3 ${BIZ.facebookHref ? 'grid-cols-2' : 'grid-cols-1'}`}>
             <a href={BIZ.whatsappHref} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 border border-white/30 py-3 text-sm">
               WhatsApp
             </a>
-            <a href={BIZ.facebookHref} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 border border-white/30 py-3 text-sm">
-              <Facebook className="w-4 h-4" /> Facebook
-            </a>
+            {BIZ.facebookHref && (
+              <a href={BIZ.facebookHref} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 border border-white/30 py-3 text-sm">
+                <Facebook className="w-4 h-4" /> Facebook
+              </a>
+            )}
           </div>
         </div>
         <ul className="mt-4 space-y-2 text-sm hidden md:block">
           <li><a href={BIZ.phoneHref} className="hover:text-white">{BIZ.phoneDisplay}</a></li>
           <li><a href={BIZ.whatsappHref} target="_blank" rel="noreferrer" className="hover:text-white">WhatsApp</a></li>
-          <li>
-            <a href={BIZ.facebookHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-white">
-              <Facebook className="w-4 h-4" /> Facebook
-            </a>
-          </li>
+          {BIZ.facebookHref && (
+            <li>
+              <a href={BIZ.facebookHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-white">
+                <Facebook className="w-4 h-4" /> Facebook
+              </a>
+            </li>
+          )}
         </ul>
       </div>
       <div>

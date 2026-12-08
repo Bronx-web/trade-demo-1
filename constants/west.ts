@@ -6,11 +6,11 @@ export const BIZ = {
   name: 'Your Business Name Ltd',
   short: 'Your Business Name',
   owner: 'Owner Name',
-  established: 2020,
+  established: 2020, // 0 hides "Est." everywhere
   phoneDisplay: '021 XXX XXXX',
   phoneHref: 'tel:+6421000000',
   whatsappHref: 'https://wa.me/6421000000',
-  facebookHref: 'https://www.facebook.com/',
+  facebookHref: 'https://www.facebook.com/', // '' hides the Facebook links
   builderscrackHref: 'https://builderscrack.co.nz/',
   base: 'Your Town',
   region: 'Your Region',
