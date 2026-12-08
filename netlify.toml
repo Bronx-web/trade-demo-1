@@ -1,4 +1,4 @@
-# Build settings for the standalone west-bricklaying-preview Netlify project.
+# Netlify build settings (needed for standalone preview projects).
 [build]
   command = "npm run build"
   publish = "dist"
