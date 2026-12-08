@@ -1,18 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Phone, Star } from 'lucide-react';
-import { BIZ, IMG, SERVICES, FEATURED, REVIEWS, PILLARS } from '../../constants/west';
+import { BIZ, IMG, SERVICES, FEATURED, REVIEWS, PILLARS, HERO_SLIDES } from '../../constants/west';
 import { Arrow, Button, CtaBand, Eyebrow, SlashLine } from '../../components/west/Layout';
 import { Reveal, prefersReducedMotion, useParallax } from '../../components/west/Motion';
 
-// Hero slideshow: his strongest finished jobs, each with a short caption.
-const HERO_SLIDES = [
-  { img: IMG.hero, title: 'Black-on-black veneer', place: 'Waikato', pos: '50% 62%' },
-  { img: IMG.whiteFeature, title: 'White brick feature home', place: 'Hamilton', pos: '50% 55%' },
-  { img: IMG.redHome, title: 'Red brick new build', place: 'Hamilton', pos: '50% 60%' },
-  { img: IMG.darkGable, title: 'Charcoal brick gable', place: 'Waikato', pos: '50% 45%' },
-  { img: IMG.blackHome2, title: 'Black brick home', place: 'Waikato', pos: '50% 60%' },
-];
 const SLIDE_MS = 6000;
 
 const Home: React.FC = () => {
@@ -39,7 +31,7 @@ const Home: React.FC = () => {
             <div key={s.img} className={`w-slide absolute inset-0 overflow-hidden ${i === hero ? 'is-on' : ''}`} aria-hidden={i !== hero}>
               <img
                 src={s.img}
-                alt={i === hero ? `${s.title}, ${s.place}. Built by West Bricklaying` : ''}
+                alt={i === hero ? `${s.title}. Built by ${BIZ.short}` : ''}
                 className="w-full h-full object-cover"
                 style={{ objectPosition: s.pos }}
                 loading={i === 0 ? 'eager' : 'lazy'}
@@ -64,8 +56,7 @@ const Home: React.FC = () => {
           </h1>
           <div className="mt-7 md:mt-8 w-full grid md:grid-cols-[1fr_auto] gap-6 md:gap-8 items-end">
             <p className="hidden sm:block max-w-lg text-white/85 text-lg leading-relaxed">
-              Brick, block and stone work across the {BIZ.region}. Trade-qualified, Master Brick & Blocklayers member, laying
-              since {BIZ.established}.
+              {BIZ.heroBlurb}
             </p>
             <div className="grid grid-cols-2 sm:flex gap-3 w-full sm:w-auto">
               <Button to="/projects" variant="light" className="px-3 sm:px-6">
@@ -89,15 +80,16 @@ const Home: React.FC = () => {
             <span><strong>{BIZ.ratings.google.score}</strong> on Google ({BIZ.ratings.google.count} reviews)</span>
           </span>
           <span><strong>{BIZ.ratings.builderscrack.score}</strong> on Builderscrack ({BIZ.ratings.builderscrack.count} reviews)</span>
-          <span className="text-ink/60">Master Brick & Blocklayers member</span>
-          <span className="text-ink/60">Public liability insured</span>
+          {BIZ.credentials.slice(1, 3).map((c) => (
+            <span key={c} className="text-ink/60">{c}</span>
+          ))}
         </div>
       </section>
 
       {/* 2. Our standard */}
       <section className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
         <Reveal className="aspect-[4/5] overflow-hidden bg-paper">
-          <img src={IMG.redGable} alt="Red clay brick gable and pillar" className="w-full h-full object-cover" loading="lazy" />
+          <img src={IMG.redGable} alt={`Brickwork by ${BIZ.short}`} className="w-full h-full object-cover" loading="lazy" />
         </Reveal>
         <Reveal delay={120} className="text-center md:text-left">
           <Eyebrow>Our standard</Eyebrow>
@@ -107,14 +99,9 @@ const Home: React.FC = () => {
             checked.
           </h2>
           <SlashLine parts={['Set-out', 'Joints', 'Clean-up']} className="mt-4" />
-          <p className="mt-6 text-lg leading-relaxed text-ink/75">
-            West Bricklaying is a Hamilton crew that has been laying brick and block around the {BIZ.region} since{' '}
-            {BIZ.established}. Red clay, black-on-black, painted brick, blockwork and stone: we take on the full range and finish
-            every job the same way, square, clean and on programme.
-          </p>
-          <p className="mt-4 text-lg leading-relaxed text-ink/75">
-            Builders get a bricklayer who turns up and keeps the site tidy. Homeowners get straight answers and a free quote.
-          </p>
+          {BIZ.intro.map((t, i) => (
+            <p key={t} className={`${i ? 'mt-4' : 'mt-6'} text-lg leading-relaxed text-ink/75`}>{t}</p>
+          ))}
           <div className="mt-8">
             <Button to="/about" variant="outline-dark">
               About us <Arrow />

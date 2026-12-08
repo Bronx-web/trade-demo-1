@@ -1,66 +1,105 @@
-// West Bricklaying Waikato Ltd: all business content for the preview site.
-// Sources: Builderscrack profile + West Bricklaying Facebook page (Dec 2026).
-// Every page reads from here, so edits for the client happen in one place.
+// DESIGN 2 (editorial layout): all business content lives here.
+// Every value below is an obvious PLACEHOLDER. A reskin replaces this file's
+// content (plus public/images/<slug>/ and index.html) and touches no components.
 
 export const BIZ = {
-  name: 'West Bricklaying Waikato Ltd',
-  short: 'West Bricklaying',
-  owner: 'Dave',
-  established: 2015,
-  phoneDisplay: '021 0863 3658',
-  phoneHref: 'tel:+642108633658',
-  whatsappHref: 'https://wa.me/642108633658',
-  facebookHref: 'https://www.facebook.com/profile.php?id=61592221902412',
-  builderscrackHref: 'https://builderscrack.co.nz/tradies/1vwengkc/west-bricklaying-waikato-ltd',
-  base: 'Hamilton',
-  region: 'Waikato',
-  areas: ['Hamilton', 'Waikato', 'Waipā', 'Matamata-Piako'],
+  name: 'Your Business Name Ltd',
+  short: 'Your Business Name',
+  owner: 'Owner Name',
+  established: 2020,
+  phoneDisplay: '021 XXX XXXX',
+  phoneHref: 'tel:+6421000000',
+  whatsappHref: 'https://wa.me/6421000000',
+  facebookHref: 'https://www.facebook.com/',
+  builderscrackHref: 'https://builderscrack.co.nz/',
+  base: 'Your Town',
+  region: 'Your Region',
+  // First entry = base town; the rest are listed as districts on the About page.
+  areas: ['Your Town', 'Suburb One', 'Suburb Two', 'Suburb Three'],
+  // Hero paragraph under "Laid level. Built solid." (desktop only).
+  heroBlurb: 'Brick, block and stone work across Your Region. Placeholder line: trade credentials and years laying go here.',
+  // Home "Our standard" section.
+  intro: [
+    'Placeholder intro. Who the crew is, where they are based and how long they have been laying brick and block.',
+    'Placeholder line on why builders and homeowners pick them: turns up, tidy site, straight answers, free quote.',
+  ],
+  // About page.
+  aboutHeading: 'A local bricklaying crew.',
+  about: [
+    'Placeholder story. Who set the business up, when, where they are based and the areas they cover.',
+    'Placeholder line on qualifications and memberships (LBP, Master Brick & Blocklayers, etc.).',
+    'Placeholder line on how they work: fair quote, honest advice, work that lasts.',
+  ],
+  footerBlurb: 'Placeholder: one line on what they build and where.',
   credentials: [
-    'Trade-qualified bricklayer',
-    'Member, Master Brick & Blocklayers',
-    'Public liability insured',
-    'ID & NZBN verified (Builderscrack)',
+    'Credential one (placeholder)',
+    'Credential two (placeholder)',
+    'Public liability insured (placeholder)',
+    'Verified profile (placeholder)',
   ],
   ratings: {
-    google: { score: '4.9', count: 14 },
-    builderscrack: { score: '5.0', count: 27 },
+    google: { score: 'X.X', count: 'XX' },
+    builderscrack: { score: 'X.X', count: 'XX' },
   },
 };
 
-const I = (f: string) => `/images/west/${f}`;
-
-export const IMG = {
-  logo: I('logo.jpg'),
-  logoBlack: I('logo-black.png'),
-  logoWhite: I('logo-white.png'),
-  hero: I('hero-black-brick-home.jpg'),
-  texture: I('dark-brick-texture.jpg'),
-  trowel: I('trowel-and-brick.jpg'),
-  redGable: I('red-brick-gable-pillar.jpg'),
-  redGableHd: I('red-brick-gable-hd.jpg'), // 2x upscaled + sharpened for full-width banners
-  redHome: I('red-brick-home.jpg'),
-  letterbox: I('brick-letterbox.jpg'),
-  blackHome2: I('black-brick-home-2.jpg'),
-  whiteFeature: I('white-brick-feature-home.jpg'),
-  whiteFins: I('white-brick-fins.jpg'),
-  whiteGarage: I('white-brick-garage.jpg'),
-  darkGable: I('dark-brick-gable.jpg'),
-  blockScaffold: I('blockwork-scaffold.jpg'),
-  chimney: I('chimney-scaffold.jpg'),
-  creamCorner: I('cream-brick-corner.jpg'),
-  redWide: I('red-brick-wide.jpg'),
-  whiteColumns: I('white-stone-columns.jpg'),
-  bcRedBuild: I('bc-red-brick-build.jpg'),
-  bcBlock: I('bc-block-extension.jpg'),
-  bcPainted: I('bc-painted-brick-home.jpg'),
-  bcPaintedDetail: I('bc-painted-brick-detail.jpg'),
-  bcRepair: I('bc-brick-repair.jpg'),
-  bcPlanter: I('bc-brick-planter.jpg'),
-  bcCream: I('bc-cream-brick-wall.jpg'),
-  bcStoneFire: I('bc-stone-fireplace.jpg'),
-  bcOutdoorFire: I('bc-outdoor-fireplace.jpg'),
-  bcLetterbox: I('bc-letterbox.jpg'),
+// Logo files. Leave empty to show the "YOUR LOGO" placeholder box.
+// Client logos go in public/images/<slug>/ (dark-on-light and light-on-dark versions).
+export const LOGO = {
+  dark: '',
+  light: '',
 };
+
+// Placeholder photo pool: generic stock until the client's own work is dropped in.
+const STOCK = {
+  a: '/images/hero-home.jpg',
+  b: '/images/my-work-1.jpg',
+  c: '/images/my-work-2.jpg',
+  d: '/images/my-work-3.jpg',
+  e: '/images/hart-pic.jpg',
+  f: '/images/my-work-2.jpg',
+  g: '/images/my-work-3.jpg',
+  h: '/images/hart-pic.jpg',
+};
+
+// Every slot the pages use. Reskin: point each at /images/<slug>/<file>.
+export const IMG = {
+  hero: STOCK.a,
+  texture: STOCK.f,
+  trowel: STOCK.e,
+  redGable: STOCK.b,
+  redGableHd: STOCK.a,
+  redHome: STOCK.c,
+  letterbox: STOCK.d,
+  blackHome2: STOCK.g,
+  whiteFeature: STOCK.f,
+  whiteFins: STOCK.h,
+  whiteGarage: STOCK.b,
+  darkGable: STOCK.h,
+  blockScaffold: STOCK.d,
+  chimney: STOCK.c,
+  creamCorner: STOCK.e,
+  redWide: STOCK.g,
+  whiteColumns: STOCK.a,
+  bcRedBuild: STOCK.b,
+  bcBlock: STOCK.d,
+  bcPainted: STOCK.c,
+  bcPaintedDetail: STOCK.f,
+  bcRepair: STOCK.e,
+  bcPlanter: STOCK.g,
+  bcCream: STOCK.h,
+  bcStoneFire: STOCK.a,
+  bcOutdoorFire: STOCK.h,
+  bcLetterbox: STOCK.d,
+};
+
+// Home hero slideshow (crossfades). pos = CSS object-position for framing.
+export const HERO_SLIDES = [
+  { img: IMG.hero, title: 'Project one', pos: '50% 60%' },
+  { img: IMG.whiteFeature, title: 'Project two', pos: '50% 55%' },
+  { img: IMG.redHome, title: 'Project three', pos: '50% 60%' },
+  { img: IMG.darkGable, title: 'Project four', pos: '50% 45%' },
+];
 
 export const NAV = [
   { n: '01', label: 'Home', to: '/' },
@@ -123,70 +162,28 @@ export interface Project {
 }
 
 export const FEATURED: { title: string; note: string; main: string; detail: string }[] = [
-  {
-    title: 'Black on black',
-    note: 'Dark brick veneer with timber accents. New build, Waikato.',
-    main: IMG.hero,
-    detail: IMG.blackHome2,
-  },
-  {
-    title: 'White brick feature home',
-    note: 'Light brick with split vertical fins. New build, Hamilton.',
-    main: IMG.whiteFeature,
-    detail: IMG.whiteFins,
-  },
-  {
-    title: 'Red brick new build',
-    note: 'Blended red clay brick with full-height pillars. Hamilton.',
-    main: IMG.redHome,
-    detail: IMG.redGable,
-  },
+  { title: 'Featured project one', note: 'Placeholder: brick type and job, suburb.', main: IMG.hero, detail: IMG.redGable },
+  { title: 'Featured project two', note: 'Placeholder: brick type and job, suburb.', main: IMG.whiteFeature, detail: IMG.whiteFins },
+  { title: 'Featured project three', note: 'Placeholder: brick type and job, suburb.', main: IMG.redHome, detail: IMG.darkGable },
 ];
 
+const P = BIZ.base;
 export const PROJECTS: Project[] = [
-  { title: 'Black-on-black veneer', tag: 'Brick', place: 'Waikato', img: IMG.hero },
-  { title: 'Red brick gable & pillar', tag: 'Brick', place: 'Hamilton', img: IMG.redGable },
-  { title: 'White brick feature home', tag: 'Brick', place: 'Hamilton', img: IMG.whiteFeature },
-  { title: 'Brick letterbox', tag: 'Repairs', place: 'Hamilton', img: IMG.letterbox },
-  { title: 'Charcoal brick gable', tag: 'Brick', place: 'Waikato', img: IMG.darkGable },
-  { title: 'Painted brick garage', tag: 'Brick', place: 'Hamilton', img: IMG.whiteGarage },
-  { title: 'Outdoor fireplace', tag: 'Stone', place: 'Waikato', img: IMG.bcOutdoorFire },
-  { title: 'Blockwork in progress', tag: 'Block', place: 'Hamilton', img: IMG.blockScaffold },
-  { title: 'Vertical brick fins', tag: 'Brick', place: 'Hamilton', img: IMG.whiteFins },
-  { title: 'Red brick new build', tag: 'Brick', place: 'Hamilton', img: IMG.redHome },
-  { title: 'Stone veneer fireplace', tag: 'Stone', place: 'Waikato', img: IMG.bcStoneFire },
-  { title: 'Chimney build', tag: 'Brick', place: 'Waikato', img: IMG.chimney },
-  { title: 'Black brick home', tag: 'Brick', place: 'Waikato', img: IMG.blackHome2 },
-  { title: 'Cream brick corner', tag: 'Brick', place: 'Hamilton', img: IMG.creamCorner },
-  { title: 'Painted brick home', tag: 'Brick', place: 'Hamilton', img: IMG.bcPainted },
-  { title: 'Block extension', tag: 'Block', place: 'Waikato', img: IMG.bcBlock },
-  { title: 'Brick repair', tag: 'Repairs', place: 'Hamilton', img: IMG.bcRepair },
-  { title: 'Painted letterbox', tag: 'Repairs', place: 'Hamilton', img: IMG.bcLetterbox },
-  { title: 'Brick planter', tag: 'Repairs', place: 'Hamilton', img: IMG.bcPlanter },
-  { title: 'Cream brick wall', tag: 'Brick', place: 'Hamilton', img: IMG.bcCream },
-  { title: 'Red brick, under way', tag: 'Brick', place: 'Waikato', img: IMG.bcRedBuild },
-  { title: 'Rendered stone columns', tag: 'Stone', place: 'Hamilton', img: IMG.whiteColumns },
+  { title: 'Brick veneer home', tag: 'Brick', place: P, img: IMG.hero },
+  { title: 'Feature gable', tag: 'Brick', place: P, img: IMG.redGable },
+  { title: 'New build', tag: 'Brick', place: P, img: IMG.whiteFeature },
+  { title: 'Brick letterbox', tag: 'Repairs', place: P, img: IMG.letterbox },
+  { title: 'Outdoor fireplace', tag: 'Stone', place: P, img: IMG.bcOutdoorFire },
+  { title: 'Blockwork', tag: 'Block', place: P, img: IMG.blockScaffold },
+  { title: 'Brick repair', tag: 'Repairs', place: P, img: IMG.bcRepair },
+  { title: 'Stone feature', tag: 'Stone', place: P, img: IMG.bcStoneFire },
 ];
 
-// Real reviews (Google + Builderscrack), trimmed to the key lines, spelling tidied.
+// Real reviews (Google / Builderscrack), trimmed to the key lines.
 export const REVIEWS = [
-  {
-    quote:
-      'Dave from West Bricklaying Waikato did an excellent job repairing my small brick window sill. His workmanship was neat and precise. He clearly takes pride in what he does.',
-    who: 'Haylee F.',
-    where: 'Google review',
-  },
-  {
-    quote:
-      'Dave did an excellent job, completed quickly with the site left clean and tidy afterwards. He offered good advice during quoting.',
-    who: 'Brick windows, Forest Lake',
-    where: 'Builderscrack',
-  },
-  {
-    quote: 'Amazing work, very easy communication, beautiful workmanship. 10/10 recommend.',
-    who: 'Brick mail box, Rototuna',
-    where: 'Builderscrack',
-  },
+  { quote: 'Placeholder review. Paste a real Google or Builderscrack review here.', who: 'Customer name', where: 'Google review' },
+  { quote: 'Placeholder review. Short and specific works best.', who: 'Job, suburb', where: 'Builderscrack' },
+  { quote: 'Placeholder review. Pick ones that mention tidy, on time, quality.', who: 'Job, suburb', where: 'Builderscrack' },
 ];
 
 export const PILLARS = [

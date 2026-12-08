@@ -50,7 +50,7 @@ h1, h2, h3, .oswald {
   opacity: 1;
 }
 
-/* West Bricklaying preview: small uppercase eyebrow labels */
+/* Design 2: small uppercase eyebrow labels */
 .w-eyebrow {
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -58,7 +58,7 @@ h1, h2, h3, .oswald {
 }
 .font-display { font-weight: 600; }
 
-/* West: hero slideshow. Each slide crossfades; the active one slowly zooms (Ken Burns). */
+/* Design 2: hero slideshow. Each slide crossfades; the active one slowly zooms (Ken Burns). */
 .w-slide {
   opacity: 0;
   transition: opacity 1.4s ease;

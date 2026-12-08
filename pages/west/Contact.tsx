@@ -21,7 +21,7 @@ const Contact: React.FC = () => {
   const blocks = [
     { icon: Phone, label: 'Phone', value: BIZ.phoneDisplay, href: BIZ.phoneHref },
     { icon: MessageCircle, label: 'WhatsApp', value: 'Message us', href: BIZ.whatsappHref },
-    { icon: Facebook, label: 'Facebook', value: 'West Bricklaying', href: BIZ.facebookHref },
+    { icon: Facebook, label: 'Facebook', value: BIZ.short, href: BIZ.facebookHref },
     { icon: MapPin, label: 'Service area', value: BIZ.areas.join(' · ') },
   ];
 

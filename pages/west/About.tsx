@@ -5,32 +5,22 @@ import { CtaBand, Eyebrow, PageHero, SlashLine } from '../../components/west/Lay
 
 const About: React.FC = () => (
   <>
-    <PageHero line1="About" line2="West." tagline={['Est. ' + BIZ.established, BIZ.base, BIZ.region]} img={IMG.darkGable} position="50% 40%" />
+    <PageHero line1="About" line2="Us." tagline={['Est. ' + BIZ.established, BIZ.base, BIZ.region]} img={IMG.darkGable} position="50% 40%" />
 
     <section className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-[1fr_1.1fr] gap-12 md:gap-20 items-start">
       <div className="aspect-[4/5] overflow-hidden bg-paper md:sticky md:top-28">
-        <img src={IMG.trowel} alt="Trowel and brick on a frosty Waikato site" className="w-full h-full object-cover" />
+        <img src={IMG.trowel} alt={`${BIZ.short} on site`} className="w-full h-full object-cover" />
       </div>
       <div className="text-center md:text-left">
         <Eyebrow>Who we are</Eyebrow>
         <h2 className="mt-4 font-display uppercase text-5xl md:text-6xl leading-[0.95]">
-          A Waikato bricklaying crew.
+          {BIZ.aboutHeading}
         </h2>
         <SlashLine parts={['Brick', 'Block', 'Stone']} className="mt-4" />
         <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/75">
-          <p>
-            West Bricklaying Waikato was set up by {BIZ.owner} in {BIZ.established}. We’re based in {BIZ.base} and work across
-            the {BIZ.areas.slice(1).join(', ')} districts, laying brick veneer on new homes, blockwork for builders, and the
-            letterboxes, steps and repairs that most crews won’t take on.
-          </p>
-          <p>
-            We’re trade qualified and members of the Master Brick & Blocklayers. On site that means square set-out, consistent
-            joints, and a site left clean for whoever comes next.
-          </p>
-          <p>
-            Big build or a single damaged brick, you get the same thing: a fair quote, honest advice on brick and detail, and
-            work you’ll be happy to look at for decades.
-          </p>
+          {BIZ.about.map((t) => (
+            <p key={t}>{t}</p>
+          ))}
         </div>
         <ul className="mt-8 inline-grid md:grid sm:grid-cols-2 gap-3 text-left">
           {BIZ.credentials.map((c) => (

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, ArrowUpRight, Facebook } from 'lucide-react';
 import { BIZ, NAV } from '../../constants/west';
-import WestLogo from './WestLogo';
+import SiteLogo from './SiteLogo';
 
 /* ---------- small shared bits ---------- */
 
@@ -14,7 +14,7 @@ export const Eyebrow: React.FC<{ children: React.ReactNode; light?: boolean }> =
   <p className={`w-eyebrow ${light ? 'text-white/70' : 'text-ink/60'}`}>{children}</p>
 );
 
-/** Slash-separated keyword line, e.g. "Bricklaying / Hamilton / Waikato". */
+/** Slash-separated keyword line, e.g. "Bricklaying / Town / Region". */
 export const SlashLine: React.FC<{ parts: string[]; light?: boolean; className?: string }> = ({ parts, light, className = '' }) => (
   <p className={`w-eyebrow ${light ? 'text-white/80' : 'text-ink/60'} ${className}`}>
     {parts.map((p, i) => (
@@ -70,10 +70,10 @@ export const Header: React.FC = () => {
       </a>
       <div className="mx-auto max-w-7xl px-5 md:px-8 h-20 flex items-center justify-between gap-6">
         <Link to="/" className="flex items-center gap-3 shrink-0" aria-label={`${BIZ.short} home`}>
-          <WestLogo className="h-14 w-auto" />
+          <SiteLogo className="h-14 w-auto" />
           <span className="hidden sm:block leading-none">
-            <span className="block font-display text-xl tracking-wide uppercase">West Bricklaying</span>
-            <span className="block text-[11px] uppercase tracking-[0.3em] text-ink/60 mt-1">Waikato · Est. {BIZ.established}</span>
+            <span className="block font-display text-xl tracking-wide uppercase">{BIZ.short}</span>
+            <span className="block text-[11px] uppercase tracking-[0.3em] text-ink/60 mt-1">{BIZ.region} · Est. {BIZ.established}</span>
           </span>
         </Link>
 
@@ -182,9 +182,9 @@ export const Footer: React.FC = () => (
   <footer className="bg-black text-white/80">
     <div className="mx-auto max-w-7xl px-6 md:px-8 py-14 md:py-16 grid gap-10 md:gap-12 md:grid-cols-[1.2fr_1fr_1fr] text-center md:text-left">
       <div className="flex flex-col items-center md:items-start">
-        <WestLogo fg="#ffffff" bg="#000000" className="h-32 w-auto" />
+        <SiteLogo light className="h-32 w-auto" />
         <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
-          Brick, block and stone work for homes and builders across the {BIZ.region}. Est. {BIZ.established}.
+          {BIZ.footerBlurb}
         </p>
       </div>
       <div>

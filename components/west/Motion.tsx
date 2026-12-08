@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-// Small motion helpers for the West preview. No animation library: an
+// Small motion helpers for design 2. No animation library: an
 // IntersectionObserver for scroll reveals, rAF for parallax. Everything is
 // skipped when the visitor prefers reduced motion.
 
