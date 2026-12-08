@@ -5,7 +5,7 @@ import { CtaBand, DemoTag, Eyebrow, PageHero, SlashLine } from '../../components
 
 const About: React.FC = () => (
   <>
-    <PageHero line1="About" line2="Us." tagline={['Est. ' + BIZ.established, BIZ.base, BIZ.region]} img={IMG.darkGable} position="50% 40%" />
+    <PageHero line1="About" line2="Us." tagline={[...(BIZ.established ? ['Est. ' + BIZ.established] : []), BIZ.base, BIZ.region]} img={IMG.darkGable} position="50% 40%" />
 
     <section className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-[1fr_1.1fr] gap-12 md:gap-20 items-start">
       <div className="relative aspect-[4/5] overflow-hidden bg-paper md:sticky md:top-28">

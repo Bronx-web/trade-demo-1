@@ -41,7 +41,7 @@ const Contact: React.FC = () => {
           </p>
           </div>
           <ul className="mt-10 divide-y divide-line border-y border-line">
-            {blocks.map(({ icon: Icon, label, value, href }) => (
+            {blocks.filter((b) => b.label !== 'Facebook' || b.href).map(({ icon: Icon, label, value, href }) => (
               <li key={label} className="py-5 flex items-center gap-5">
                 <Icon className="w-5 h-5 shrink-0" />
                 <div className="flex-1">
