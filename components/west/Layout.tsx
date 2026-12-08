@@ -105,11 +105,11 @@ export const Header: React.FC = () => {
         Skip to content
       </a>
       <div className="mx-auto max-w-7xl px-5 md:px-8 h-20 flex items-center justify-between gap-6">
-        <Link to="/" className="flex items-center gap-3 shrink-0" aria-label={`${BIZ.short} home`}>
-          <SiteLogo className="h-14 w-auto" />
-          <span className="hidden sm:block leading-none">
-            <span className="block font-display text-xl tracking-wide uppercase">{BIZ.short}</span>
-            <span className="block text-[11px] uppercase tracking-[0.3em] text-ink/60 mt-1">{BIZ.region}{BIZ.established ? ` · Since ${BIZ.established}` : ''}</span>
+        <Link to="/" className="flex items-center gap-2.5 sm:gap-3 min-w-0" aria-label={`${BIZ.short} home`}>
+          <SiteLogo className="h-11 sm:h-14 w-auto shrink-0" />
+          <span className="block leading-none min-w-0">
+            <span className="block font-display text-lg sm:text-xl tracking-wide uppercase truncate">{BIZ.short}</span>
+            <span className="block text-[10px] sm:text-[11px] uppercase tracking-[0.25em] sm:tracking-[0.3em] text-ink/60 mt-1 truncate">{BIZ.region}{BIZ.established ? ` · Since ${BIZ.established}` : ''}</span>
           </span>
         </Link>
 
