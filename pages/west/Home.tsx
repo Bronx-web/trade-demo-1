@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Phone, Star } from 'lucide-react';
 import { BIZ, IMG, SERVICES, FEATURED, REVIEWS, PILLARS, HERO_SLIDES } from '../../constants/west';
-import { Arrow, Button, CtaBand, DemoTag, Eyebrow, SlashLine } from '../../components/west/Layout';
+import { Arrow, Button, CtaBand, DemoTag, Eyebrow, ReviewAvatar, ReviewSource, SlashLine } from '../../components/west/Layout';
 import { Reveal, prefersReducedMotion, useParallax } from '../../components/west/Motion';
 
 const SLIDE_MS = 6000;
@@ -210,12 +210,17 @@ const Home: React.FC = () => {
           <div className="mt-12 grid md:grid-cols-3 gap-6">
             {REVIEWS.map((r, i) => (
               <Reveal as="figure" key={r.who} delay={i * 120} className="bg-white p-8 flex flex-col items-center md:items-start text-center md:text-left">
-                <span className="flex text-ink">{[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}</span>
-                <blockquote className="mt-5 text-lg leading-relaxed flex-1">“{r.quote}”</blockquote>
-                <figcaption className="mt-6 text-sm text-ink/60">
-                  {r.who} · {r.where}
-                  {r.demo && <span className="ml-2 inline-block whitespace-nowrap bg-ink text-white text-[10px] font-semibold uppercase tracking-[0.2em] px-2 py-0.5">Example review</span>}
+                <figcaption className="w-full flex items-center gap-3 text-left">
+                  <ReviewAvatar who={r.who} src={r.avatar} index={i} />
+                  <span className="flex-1 min-w-0">
+                    <span className="block font-semibold text-ink leading-tight truncate">{r.who}</span>
+                    <span className="block text-xs text-ink/55">{r.where}</span>
+                  </span>
+                  <ReviewSource where={r.where} />
                 </figcaption>
+                <span className="mt-5 flex text-[#f5a623]">{[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}</span>
+                <blockquote className="mt-3 text-lg leading-relaxed flex-1">“{r.quote}”</blockquote>
+                {r.demo && <span className="mt-6 inline-block whitespace-nowrap bg-ink text-white text-[10px] font-semibold uppercase tracking-[0.2em] px-2 py-0.5">Example review</span>}
               </Reveal>
             ))}
           </div>

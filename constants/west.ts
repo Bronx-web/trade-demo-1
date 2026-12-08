@@ -185,8 +185,9 @@ export const PROJECTS: Project[] = [
 ];
 
 // Real reviews (Google / Builderscrack), trimmed to the key lines.
+// avatar: optional reviewer photo path (Google profile pic); without one a coloured initial shows.
 // demo: true shows an "Example review" tag. Swap in real ones from Kevin's clients.
-export const REVIEWS: { quote: string; who: string; where: string; demo?: boolean }[] = [
+export const REVIEWS: { quote: string; who: string; where: string; avatar?: string; demo?: boolean }[] = [
   { quote: 'Your best client reviews show here word for word, and a line about quality and tidy work goes a long way', who: 'Homeowner, Hamilton', where: 'Google review', demo: true },
   { quote: 'Builders and project managers you work with regularly make strong references for commercial work', who: 'Builder, Waikato', where: 'Google review', demo: true },
   { quote: 'Three short, specific reviews beat a long list and we can pull these from Google once you have them', who: 'Client, Hamilton', where: 'Google review', demo: true },
