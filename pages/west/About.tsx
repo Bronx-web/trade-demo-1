@@ -1,15 +1,16 @@
 import React from 'react';
 import { Check } from 'lucide-react';
 import { BIZ, IMG, PILLARS, PROCESS } from '../../constants/west';
-import { CtaBand, Eyebrow, PageHero, SlashLine } from '../../components/west/Layout';
+import { CtaBand, DemoTag, Eyebrow, PageHero, SlashLine } from '../../components/west/Layout';
 
 const About: React.FC = () => (
   <>
     <PageHero line1="About" line2="Us." tagline={['Est. ' + BIZ.established, BIZ.base, BIZ.region]} img={IMG.darkGable} position="50% 40%" />
 
     <section className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-[1fr_1.1fr] gap-12 md:gap-20 items-start">
-      <div className="aspect-[4/5] overflow-hidden bg-paper md:sticky md:top-28">
+      <div className="relative aspect-[4/5] overflow-hidden bg-paper md:sticky md:top-28">
         <img src={IMG.trowel} alt={`${BIZ.short} on site`} className="w-full h-full object-cover" />
+        <DemoTag src={IMG.trowel} />
       </div>
       <div className="text-center md:text-left">
         <Eyebrow>Who we are</Eyebrow>

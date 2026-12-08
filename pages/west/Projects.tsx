@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { IMG, PROJECTS, Project } from '../../constants/west';
-import { CtaBand, PageHero } from '../../components/west/Layout';
+import { CtaBand, DemoTag, PageHero } from '../../components/west/Layout';
 
 const FILTERS = ['All', 'Brick', 'Block', 'Stone', 'Repairs'] as const;
 type Filter = (typeof FILTERS)[number];
@@ -45,9 +45,10 @@ const Projects: React.FC = () => {
 
         <div className="mt-10 columns-1 sm:columns-2 lg:columns-3 gap-5 [column-fill:_balance]">
           {list.map((p, i) => (
-            <button key={p.img} onClick={() => setOpen(i)} className="group mb-5 block w-full break-inside-avoid text-left">
-              <div className="overflow-hidden bg-paper">
+            <button key={p.title} onClick={() => setOpen(i)} className="group mb-5 block w-full break-inside-avoid text-left">
+              <div className="relative overflow-hidden bg-paper">
                 <img src={p.img} alt={p.title} loading="lazy" className="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]" />
+                <DemoTag src={p.img} />
               </div>
               <div className="mt-3 flex items-baseline justify-between gap-4">
                 <p className="font-display uppercase text-lg">{p.title}</p>

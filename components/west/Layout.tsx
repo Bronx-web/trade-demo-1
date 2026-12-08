@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, ArrowUpRight, Facebook } from 'lucide-react';
-import { BIZ, NAV } from '../../constants/west';
+import { BIZ, NAV, isDemo } from '../../constants/west';
 import SiteLogo from './SiteLogo';
 
 /* ---------- small shared bits ---------- */
@@ -47,6 +47,14 @@ export const Button: React.FC<{
     </a>
   );
 };
+
+/** "Demo image" tag over a stock photo. Parent must be positioned (relative/absolute). */
+export const DemoTag: React.FC<{ src: string }> = ({ src }) =>
+  isDemo(src) ? (
+    <span className="absolute top-3 right-3 z-10 bg-black/70 text-white text-[10px] font-semibold uppercase tracking-[0.2em] px-2 py-1 pointer-events-none">
+      Demo image
+    </span>
+  ) : null;
 
 /* ---------- header ---------- */
 
@@ -143,6 +151,7 @@ export const PageHero: React.FC<{ line1: string; line2: string; tagline: string[
 }) => (
   <section className="relative h-[62vh] min-h-[420px] max-h-[640px] bg-ink overflow-hidden">
     <img src={img} alt="" className="absolute inset-0 w-full h-full object-cover opacity-70" style={{ objectPosition: position }} />
+    <div className="absolute inset-x-0 top-0 mx-auto max-w-7xl"><DemoTag src={img} /></div>
     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
     <div className="relative h-full mx-auto max-w-7xl px-5 md:px-8 flex flex-col justify-end pb-14 md:pb-20 text-center md:text-left">
       <SlashLine parts={tagline} light />
@@ -234,6 +243,6 @@ export const Footer: React.FC = () => (
 /** Thin banner marking this as an unpublished preview. Remove at launch. */
 export const PreviewStrip: React.FC = () => (
   <div className="bg-[#f3f1ec] text-ink/70 text-[11px] uppercase tracking-[0.2em] text-center py-2 px-4">
-    Website preview for {BIZ.name}: not live yet
+    Website preview for {BIZ.name}: not live yet. Anything tagged demo is an example.
   </div>
 );

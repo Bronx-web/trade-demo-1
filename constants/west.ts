@@ -37,6 +37,7 @@ export const BIZ = {
     'Public liability insured (placeholder)',
     'Verified profile (placeholder)',
   ],
+  // Set a score to '' to hide that platform from the rating strip.
   ratings: {
     google: { score: 'X.X', count: 'XX' },
     builderscrack: { score: 'X.X', count: 'XX' },
@@ -61,6 +62,11 @@ const STOCK = {
   g: '/images/my-work-3.jpg',
   h: '/images/hart-pic.jpg',
 };
+
+// Anything still pointing at STOCK gets a "Demo image" tag on the page, so a
+// prospect sees how their site would look without mistaking stock for their work.
+export const DEMO_IMAGES: string[] = Object.values(STOCK);
+export const isDemo = (src: string) => DEMO_IMAGES.includes(src);
 
 // Every slot the pages use. Reskin: point each at /images/<slug>/<file>.
 export const IMG = {
@@ -180,10 +186,11 @@ export const PROJECTS: Project[] = [
 ];
 
 // Real reviews (Google / Builderscrack), trimmed to the key lines.
-export const REVIEWS = [
-  { quote: 'Placeholder review. Paste a real Google or Builderscrack review here.', who: 'Customer name', where: 'Google review' },
-  { quote: 'Placeholder review. Short and specific works best.', who: 'Job, suburb', where: 'Builderscrack' },
-  { quote: 'Placeholder review. Pick ones that mention tidy, on time, quality.', who: 'Job, suburb', where: 'Builderscrack' },
+// demo: true shows an "Example review" tag. Remove it for real reviews.
+export const REVIEWS: { quote: string; who: string; where: string; demo?: boolean }[] = [
+  { quote: 'Placeholder review. Paste a real Google or Builderscrack review here.', who: 'Customer name', where: 'Google review', demo: true },
+  { quote: 'Placeholder review. Short and specific works best.', who: 'Job, suburb', where: 'Builderscrack', demo: true },
+  { quote: 'Placeholder review. Pick ones that mention tidy, on time, quality.', who: 'Job, suburb', where: 'Builderscrack', demo: true },
 ];
 
 export const PILLARS = [

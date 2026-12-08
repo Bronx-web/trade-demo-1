@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Phone, Star } from 'lucide-react';
 import { BIZ, IMG, SERVICES, FEATURED, REVIEWS, PILLARS, HERO_SLIDES } from '../../constants/west';
-import { Arrow, Button, CtaBand, Eyebrow, SlashLine } from '../../components/west/Layout';
+import { Arrow, Button, CtaBand, DemoTag, Eyebrow, SlashLine } from '../../components/west/Layout';
 import { Reveal, prefersReducedMotion, useParallax } from '../../components/west/Motion';
 
 const SLIDE_MS = 6000;
@@ -36,6 +36,7 @@ const Home: React.FC = () => {
                 style={{ objectPosition: s.pos }}
                 loading={i === 0 ? 'eager' : 'lazy'}
               />
+              <div className="absolute inset-x-0 top-4 mx-auto max-w-7xl"><DemoTag src={s.img} /></div>
             </div>
           ))}
         </div>
@@ -75,12 +76,12 @@ const Home: React.FC = () => {
       {/* Rating strip */}
       <section className="border-b border-line">
         <div className="mx-auto max-w-7xl px-5 md:px-8 py-6 flex flex-col md:flex-row md:flex-wrap gap-x-10 gap-y-2 items-center text-center text-sm">
-          <span className="flex flex-col md:flex-row items-center gap-1 md:gap-2">
+          {BIZ.ratings.google.score && <span className="flex flex-col md:flex-row items-center gap-1 md:gap-2">
             <span className="flex text-ink">{[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}</span>
             <span><strong>{BIZ.ratings.google.score}</strong> on Google ({BIZ.ratings.google.count} reviews)</span>
-          </span>
-          <span><strong>{BIZ.ratings.builderscrack.score}</strong> on Builderscrack ({BIZ.ratings.builderscrack.count} reviews)</span>
-          {BIZ.credentials.slice(1, 3).map((c) => (
+          </span>}
+          {BIZ.ratings.builderscrack.score && <span><strong>{BIZ.ratings.builderscrack.score}</strong> on Builderscrack ({BIZ.ratings.builderscrack.count} reviews)</span>}
+          {BIZ.credentials.slice(0, 4).map((c) => (
             <span key={c} className="text-ink/60">{c}</span>
           ))}
         </div>
@@ -88,8 +89,9 @@ const Home: React.FC = () => {
 
       {/* 2. Our standard */}
       <section className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
-        <Reveal className="aspect-[4/5] overflow-hidden bg-paper">
+        <Reveal className="relative aspect-[4/5] overflow-hidden bg-paper">
           <img src={IMG.redGable} alt={`Brickwork by ${BIZ.short}`} className="w-full h-full object-cover" loading="lazy" />
+          <DemoTag src={IMG.redGable} />
         </Reveal>
         <Reveal delay={120} className="text-center md:text-left">
           <Eyebrow>Our standard</Eyebrow>
@@ -126,8 +128,9 @@ const Home: React.FC = () => {
             {SERVICES.map((s, i) => (
               <Reveal key={s.n} delay={i * 100}>
               <Link to="/services" className="group block h-full bg-white">
-                <div className="aspect-[4/5] overflow-hidden">
+                <div className="relative aspect-[4/5] overflow-hidden">
                   <img src={s.img} alt={s.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <DemoTag src={s.img} />
                 </div>
                 <div className="p-6 text-center md:text-left">
                   <h3 className="font-display uppercase text-2xl">{s.title}</h3>
@@ -161,12 +164,14 @@ const Home: React.FC = () => {
         </div>
         <Reveal>
         <div key={slide} className="mt-12 grid md:grid-cols-[1.6fr_1fr] gap-6 animate-in fade-in duration-500">
-          <div className="aspect-[4/3] md:aspect-auto md:h-[560px] overflow-hidden bg-paper">
+          <div className="relative aspect-[4/3] md:aspect-auto md:h-[560px] overflow-hidden bg-paper">
             <img src={f.main} alt={f.title} className="w-full h-full object-cover" style={{ objectPosition: '50% 65%' }} />
+            <DemoTag src={f.main} />
           </div>
           <div className="flex flex-col gap-6">
-            <div className="aspect-[4/3] md:aspect-auto md:h-[360px] overflow-hidden bg-paper">
+            <div className="relative aspect-[4/3] md:aspect-auto md:h-[360px] overflow-hidden bg-paper">
               <img src={f.detail} alt={`${f.title}, detail`} className="w-full h-full object-cover" />
+              <DemoTag src={f.detail} />
             </div>
             <div className="text-center md:text-left">
               <p className="text-xs uppercase tracking-[0.2em] text-ink/50">Featured project</p>
@@ -209,6 +214,7 @@ const Home: React.FC = () => {
                 <blockquote className="mt-5 text-lg leading-relaxed flex-1">“{r.quote}”</blockquote>
                 <figcaption className="mt-6 text-sm text-ink/60">
                   {r.who} · {r.where}
+                  {r.demo && <span className="ml-2 bg-ink text-white text-[10px] font-semibold uppercase tracking-[0.2em] px-2 py-0.5">Example review</span>}
                 </figcaption>
               </Reveal>
             ))}

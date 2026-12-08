@@ -1,7 +1,7 @@
 import React from 'react';
 import { Check } from 'lucide-react';
 import { BIZ, IMG, SERVICES } from '../../constants/west';
-import { CtaBand, Eyebrow, PageHero } from '../../components/west/Layout';
+import { CtaBand, DemoTag, Eyebrow, PageHero } from '../../components/west/Layout';
 
 const Services: React.FC = () => (
   <>
@@ -18,8 +18,9 @@ const Services: React.FC = () => (
       <div className="mt-16 space-y-20 md:space-y-28">
         {SERVICES.map((s, i) => (
           <article key={s.n} className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-            <div className={`aspect-[4/5] md:aspect-[5/6] overflow-hidden bg-paper ${i % 2 ? 'md:order-2' : ''}`}>
+            <div className={`relative aspect-[4/5] md:aspect-[5/6] overflow-hidden bg-paper ${i % 2 ? 'md:order-2' : ''}`}>
               <img src={s.img} alt={s.title} className="w-full h-full object-cover" loading="lazy" />
+              <DemoTag src={s.img} />
             </div>
             <div className="text-center md:text-left">
               <h2 className="font-display uppercase text-4xl md:text-5xl leading-[0.95]">{s.title}</h2>
