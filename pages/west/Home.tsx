@@ -31,7 +31,7 @@ const Home: React.FC = () => {
             <div key={s.img} className={`w-slide absolute inset-0 overflow-hidden ${i === hero ? 'is-on' : ''}`} aria-hidden={i !== hero}>
               <img
                 src={s.img}
-                alt={i === hero ? `${s.title}. Built by ${BIZ.short}` : ''}
+                alt={i === hero ? `${s.title}, built by ${BIZ.short}` : ''}
                 className="w-full h-full object-cover"
                 style={{ objectPosition: s.pos }}
                 loading={i === 0 ? 'eager' : 'lazy'}
@@ -49,10 +49,10 @@ const Home: React.FC = () => {
           <div className="hidden sm:block">
             <SlashLine parts={['Bricklaying', BIZ.base, BIZ.region]} light />
           </div>
-          <h1 className="sm:mt-5 font-display uppercase text-white leading-[0.88] text-[15vw] sm:text-8xl md:text-[9rem] overflow-hidden">
-            <span className="block w-rise">Laid level.</span>
+          <h1 className="font-display uppercase text-white leading-[0.88] text-[15vw] sm:text-8xl md:text-[9rem] overflow-hidden">
+            <span className="block w-rise">Laid level</span>
             <span className="block w-rise" style={{ animationDelay: '150ms' }}>
-              Built solid.
+              Built solid
             </span>
           </h1>
           <div className="mt-7 md:mt-8 w-full grid md:grid-cols-[1fr_auto] gap-6 md:gap-8 items-end">
@@ -95,10 +95,10 @@ const Home: React.FC = () => {
         </Reveal>
         <Reveal delay={120} className="text-center md:text-left">
           <Eyebrow>Our standard</Eyebrow>
-          <h2 className="mt-4 font-display uppercase text-5xl md:text-6xl leading-[0.95]">
+          <h2 className="font-display uppercase text-5xl md:text-6xl leading-[0.95]">
             Every course
             <br />
-            checked.
+            checked
           </h2>
           <SlashLine parts={['Set-out', 'Joints', 'Clean-up']} className="mt-4" />
           {BIZ.intro.map((t, i) => (
@@ -118,7 +118,7 @@ const Home: React.FC = () => {
           <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-6 text-center md:text-left">
             <div>
               <Eyebrow>What we do</Eyebrow>
-              <Reveal><h2 className="mt-4 font-display uppercase text-5xl md:text-6xl leading-[0.95]">Brick. Block. Stone.</h2></Reveal>
+              <Reveal><h2 className="font-display uppercase text-5xl md:text-6xl leading-[0.95]">Brick, Block, Stone</h2></Reveal>
             </div>
             <Link to="/services" className="text-sm uppercase tracking-[0.14em] border-b border-ink pb-1">
               All services <Arrow />
@@ -151,7 +151,7 @@ const Home: React.FC = () => {
         <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-6 text-center md:text-left">
           <div>
             <Eyebrow>Featured work</Eyebrow>
-            <h2 className="mt-4 font-display uppercase text-5xl md:text-6xl leading-[0.95]">Recent builds.</h2>
+            <h2 className="font-display uppercase text-5xl md:text-6xl leading-[0.95]">Recent builds</h2>
           </div>
           <div className="flex items-center gap-4">
             <button onClick={() => go(-1)} aria-label="Previous project" className="p-3 border border-ink hover:bg-ink hover:text-white">
@@ -174,7 +174,7 @@ const Home: React.FC = () => {
               <DemoTag src={f.detail} />
             </div>
             <div className="text-center md:text-left">
-              <p className="text-xs uppercase tracking-[0.2em] text-ink/50">Featured project</p>
+              <p className="sr-only">Featured project</p>
               <h3 className="mt-2 font-display uppercase text-3xl">{f.title}</h3>
               <p className="mt-2 text-ink/70">{f.note}</p>
               <Link to="/projects" className="mt-4 inline-block text-sm uppercase tracking-[0.14em] border-b border-ink pb-1">
@@ -205,7 +205,7 @@ const Home: React.FC = () => {
         <div className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28">
           <div className="text-center md:text-left">
           <Eyebrow>What clients say</Eyebrow>
-          <h2 className="mt-4 font-display uppercase text-5xl md:text-6xl leading-[0.95]">Word gets around.</h2>
+          <h2 className="font-display uppercase text-5xl md:text-6xl leading-[0.95]">Word gets around</h2>
           </div>
           <div className="mt-12 grid md:grid-cols-3 gap-6">
             {REVIEWS.map((r, i) => (

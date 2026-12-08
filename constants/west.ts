@@ -17,20 +17,20 @@ export const BIZ = {
   // First entry = base town; the rest are listed as districts on the About page.
   areas: ['Your Town', 'Suburb One', 'Suburb Two', 'Suburb Three'],
   // Hero paragraph under "Laid level. Built solid." (desktop only).
-  heroBlurb: 'Brick, block and stone work across Your Region. Placeholder line: trade credentials and years laying go here.',
+  heroBlurb: 'Brick, block and stone work across Your Region, placeholder line for trade credentials and years laying',
   // Home "Our standard" section.
   intro: [
-    'Placeholder intro. Who the crew is, where they are based and how long they have been laying brick and block.',
-    'Placeholder line on why builders and homeowners pick them: turns up, tidy site, straight answers, free quote.',
+    'Placeholder intro: who the crew is, where they are based and how long they have been laying brick and block',
+    'Placeholder line on why builders and homeowners pick them: turns up, tidy site, straight answers, free quote',
   ],
   // About page.
-  aboutHeading: 'A local bricklaying crew.',
+  aboutHeading: 'A local bricklaying crew',
   about: [
-    'Placeholder story. Who set the business up, when, where they are based and the areas they cover.',
-    'Placeholder line on qualifications and memberships (LBP, Master Brick & Blocklayers, etc.).',
-    'Placeholder line on how they work: fair quote, honest advice, work that lasts.',
+    'Placeholder story: who set the business up, when, where they are based and the areas they cover',
+    'Placeholder line on qualifications and memberships (LBP, Master Brick & Blocklayers and so on)',
+    'Placeholder line on how they work: fair quote, honest advice, work that lasts',
   ],
-  footerBlurb: 'Placeholder: one line on what they build and where.',
+  footerBlurb: 'Placeholder: one line on what they build and where',
   credentials: [
     'Credential one (placeholder)',
     'Credential two (placeholder)',
@@ -128,32 +128,32 @@ export const SERVICES: Service[] = [
   {
     n: '01',
     title: 'Brick veneer homes',
-    line: 'New builds in clay, concrete and painted brick.',
-    body: 'Full brick veneer for new homes and additions, from classic red clay to black-on-black and painted finishes. We work to the builder’s programme and keep the site ready for the next trade.',
+    line: 'New builds in clay, concrete and painted brick',
+    body: 'Full brick veneer for new homes and additions, from classic red clay to black-on-black and painted finishes, worked to the builder’s programme with the site left ready for the next trade',
     points: ['New builds & extensions', 'Clay, concrete & German brick', 'Painted & feature brickwork', 'Gables, pillars & fins'],
     img: IMG.redHome,
   },
   {
     n: '02',
     title: 'Blockwork',
-    line: 'Block walls, foundations and garages, built true.',
-    body: 'Structural and feature blockwork for foundations, garages, retaining and boundary walls. Set out square, laid level and filled to spec.',
+    line: 'Block walls, foundations and garages, built true',
+    body: 'Structural and feature blockwork for foundations, garages, retaining and boundary walls, set out square, laid level and filled to spec',
     points: ['Block foundations', 'Garages & boundary walls', 'Retaining walls', 'Commercial blockwork'],
     img: IMG.blockScaffold,
   },
   {
     n: '03',
     title: 'Stone & outdoor living',
-    line: 'Fireplaces, chimneys and outdoor rooms.',
-    body: 'Stone-veneer fireplaces, outdoor kitchens and chimneys that turn a patio into somewhere you actually use. Built solid, finished neat.',
+    line: 'Fireplaces, chimneys and outdoor rooms',
+    body: 'Stone-veneer fireplaces, outdoor kitchens and chimneys that turn a patio into somewhere you actually use, built solid and finished neat',
     points: ['Outdoor fireplaces', 'Stone veneer', 'Chimneys', 'Planters & garden walls'],
     img: IMG.bcOutdoorFire,
   },
   {
     n: '04',
     title: 'Repairs & small jobs',
-    line: 'Letterboxes, steps, sills and damaged brick.',
-    body: 'No job too small. Brick letterboxes, steps, window sills, new door openings in existing walls and matching repairs to damaged brickwork.',
+    line: 'Letterboxes, steps, sills and damaged brick',
+    body: 'No job too small: brick letterboxes, steps, window sills, new door openings in existing walls and matching repairs to damaged brickwork',
     points: ['Brick letterboxes', 'Steps & window sills', 'New openings in brick walls', 'Damaged brick replaced'],
     img: IMG.letterbox,
   },
@@ -168,9 +168,9 @@ export interface Project {
 }
 
 export const FEATURED: { title: string; note: string; main: string; detail: string }[] = [
-  { title: 'Featured project one', note: 'Placeholder: brick type and job, suburb.', main: IMG.hero, detail: IMG.redGable },
-  { title: 'Featured project two', note: 'Placeholder: brick type and job, suburb.', main: IMG.whiteFeature, detail: IMG.whiteFins },
-  { title: 'Featured project three', note: 'Placeholder: brick type and job, suburb.', main: IMG.redHome, detail: IMG.darkGable },
+  { title: 'Featured project one', note: 'Placeholder: brick type and job, suburb', main: IMG.hero, detail: IMG.redGable },
+  { title: 'Featured project two', note: 'Placeholder: brick type and job, suburb', main: IMG.whiteFeature, detail: IMG.whiteFins },
+  { title: 'Featured project three', note: 'Placeholder: brick type and job, suburb', main: IMG.redHome, detail: IMG.darkGable },
 ];
 
 const P = BIZ.base;
@@ -188,20 +188,20 @@ export const PROJECTS: Project[] = [
 // Real reviews (Google / Builderscrack), trimmed to the key lines.
 // demo: true shows an "Example review" tag. Remove it for real reviews.
 export const REVIEWS: { quote: string; who: string; where: string; demo?: boolean }[] = [
-  { quote: 'Placeholder review. Paste a real Google or Builderscrack review here.', who: 'Customer name', where: 'Google review', demo: true },
-  { quote: 'Placeholder review. Short and specific works best.', who: 'Job, suburb', where: 'Builderscrack', demo: true },
-  { quote: 'Placeholder review. Pick ones that mention tidy, on time, quality.', who: 'Job, suburb', where: 'Builderscrack', demo: true },
+  { quote: 'Placeholder review: paste a real Google or Builderscrack review here', who: 'Customer name', where: 'Google review', demo: true },
+  { quote: 'Placeholder review: short and specific works best', who: 'Job, suburb', where: 'Builderscrack', demo: true },
+  { quote: 'Placeholder review: pick ones that mention tidy, on time, quality', who: 'Job, suburb', where: 'Builderscrack', demo: true },
 ];
 
 export const PILLARS = [
-  { title: 'Square set-out', body: 'Lines, levels and corners checked before the first course goes down.' },
-  { title: 'Clean joints', body: 'Consistent mortar and tidy joints, course after course.' },
-  { title: 'Tidy site', body: 'We clean up as we go and leave it ready for the next trade.' },
+  { title: 'Square set-out', body: 'Lines, levels and corners checked before the first course goes down' },
+  { title: 'Clean joints', body: 'Consistent mortar and tidy joints, course after course' },
+  { title: 'Tidy site', body: 'We clean up as we go and leave it ready for the next trade' },
 ];
 
 export const PROCESS = [
-  { n: '01', title: 'Quote', body: 'Free quote on site or from plans, with honest advice on brick and detail.' },
-  { n: '02', title: 'Set-out', body: 'We confirm levels, openings and timing with you or your builder.' },
-  { n: '03', title: 'Build', body: 'Laid by trade-qualified hands, checked as we go.' },
-  { n: '04', title: 'Clean-up', body: 'Brickwork washed down, site cleared, ready for the next trade.' },
+  { n: '01', title: 'Quote', body: 'Free quote on site or from plans, with honest advice on brick and detail' },
+  { n: '02', title: 'Set-out', body: 'We confirm levels, openings and timing with you or your builder' },
+  { n: '03', title: 'Build', body: 'Laid by trade-qualified hands, checked as we go' },
+  { n: '04', title: 'Clean-up', body: 'Brickwork washed down and site cleared, ready for the next trade' },
 ];
