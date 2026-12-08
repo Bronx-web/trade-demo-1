@@ -5,7 +5,7 @@ import { CtaBand, DemoTag, Eyebrow, PageHero, SlashLine } from '../../components
 
 const About: React.FC = () => (
   <>
-    <PageHero line1="About" line2="Us." tagline={[...(BIZ.established ? ['Est. ' + BIZ.established] : []), BIZ.base, BIZ.region]} img={IMG.darkGable} position="50% 40%" />
+    <PageHero line1="About" line2="Us" tagline={[...(BIZ.established ? ['Since ' + BIZ.established] : []), BIZ.base, BIZ.region]} img={IMG.darkGable} position="50% 40%" />
 
     <section className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-[1fr_1.1fr] gap-12 md:gap-20 items-start">
       <div className="relative aspect-[4/5] overflow-hidden bg-paper md:sticky md:top-28">
@@ -14,7 +14,7 @@ const About: React.FC = () => (
       </div>
       <div className="text-center md:text-left">
         <Eyebrow>Who we are</Eyebrow>
-        <h2 className="mt-4 font-display uppercase text-5xl md:text-6xl leading-[0.95]">
+        <h2 className="font-display uppercase text-5xl md:text-6xl leading-[0.95]">
           {BIZ.aboutHeading}
         </h2>
         <SlashLine parts={['Brick', 'Block', 'Stone']} className="mt-4" />
@@ -37,7 +37,7 @@ const About: React.FC = () => (
       <div className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28">
         <div className="text-center md:text-left">
         <Eyebrow>How we work</Eyebrow>
-        <h2 className="mt-4 font-display uppercase text-5xl md:text-6xl leading-[0.95]">Three things, every job.</h2>
+        <h2 className="font-display uppercase text-5xl md:text-6xl leading-[0.95]">Three things, every job</h2>
         </div>
         <div className="mt-12 grid md:grid-cols-3 gap-10">
           {PILLARS.map((p, i) => (
@@ -53,7 +53,7 @@ const About: React.FC = () => (
     <section className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28">
       <div className="text-center md:text-left">
       <Eyebrow>The process</Eyebrow>
-      <h2 className="mt-4 font-display uppercase text-5xl md:text-6xl leading-[0.95]">From quote to clean-up.</h2>
+      <h2 className="font-display uppercase text-5xl md:text-6xl leading-[0.95]">From quote to clean-up</h2>
       </div>
       <ol className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line">
         {PROCESS.map((s) => (
@@ -65,7 +65,7 @@ const About: React.FC = () => (
       </ol>
     </section>
 
-    <CtaBand heading="Ready when you are." cta="Discuss your project" />
+    <CtaBand heading="Ready when you are" cta="Discuss your project" />
   </>
 );
 

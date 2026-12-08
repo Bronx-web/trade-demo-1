@@ -5,13 +5,13 @@ import { CtaBand, DemoTag, Eyebrow, PageHero } from '../../components/west/Layou
 
 const Services: React.FC = () => (
   <>
-    <PageHero line1="What we" line2="build." tagline={['Brick', 'Block', 'Stone', 'Repairs']} img={IMG.whiteFeature} position="50% 45%" />
+    <PageHero line1="What we" line2="build" tagline={['Brick', 'Block', 'Stone', 'Repairs']} img={IMG.whiteFeature} position="50% 45%" />
 
     <section className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28">
       <div className="text-center md:text-left">
       <Eyebrow>Services</Eyebrow>
       <p className="mt-4 mx-auto md:mx-0 max-w-2xl text-lg leading-relaxed text-ink/75">
-        New homes, builders’ programmes and one-off jobs for homeowners across {BIZ.areas.join(', ')}. Free quotes on every job.
+        New homes, builders’ programmes and one-off jobs for homeowners across {BIZ.areas.join(', ')}, with free quotes on every job
       </p>
       </div>
 
@@ -38,7 +38,7 @@ const Services: React.FC = () => (
       </div>
     </section>
 
-    <CtaBand heading="Talk through your project." />
+    <CtaBand heading="Talk through your project" />
   </>
 );
 

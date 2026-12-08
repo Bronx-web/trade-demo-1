@@ -10,20 +10,19 @@ export const Arrow: React.FC<{ className?: string }> = ({ className = '' }) => (
   <ArrowUpRight className={`inline-block w-[1em] h-[1em] -mt-[0.15em] ${className}`} strokeWidth={2.25} />
 );
 
-export const Eyebrow: React.FC<{ children: React.ReactNode; light?: boolean }> = ({ children, light }) => (
+/** Small label above a heading. Hidden on screen (reads as template filler) but kept for screen readers and search engines. */
+export const Eyebrow: React.FC<{ children: React.ReactNode; light?: boolean }> = ({ children }) => (
+  <p className="sr-only">{children}</p>
+);
+
+/** Visible small uppercase label, e.g. footer column titles. */
+export const Label: React.FC<{ children: React.ReactNode; light?: boolean }> = ({ children, light }) => (
   <p className={`w-eyebrow ${light ? 'text-white/70' : 'text-ink/60'}`}>{children}</p>
 );
 
-/** Slash-separated keyword line, e.g. "Bricklaying / Town / Region". */
-export const SlashLine: React.FC<{ parts: string[]; light?: boolean; className?: string }> = ({ parts, light, className = '' }) => (
-  <p className={`w-eyebrow ${light ? 'text-white/80' : 'text-ink/60'} ${className}`}>
-    {parts.map((p, i) => (
-      <React.Fragment key={p}>
-        {i > 0 && <span className="mx-2 opacity-50">/</span>}
-        {p}
-      </React.Fragment>
-    ))}
-  </p>
+/** Keyword line, e.g. "Bricklaying, Town, Region". Hidden on screen, kept for search engines. */
+export const SlashLine: React.FC<{ parts: string[]; light?: boolean; className?: string }> = ({ parts }) => (
+  <p className="sr-only">{parts.join(', ')}</p>
 );
 
 export const Button: React.FC<{
@@ -81,7 +80,7 @@ export const Header: React.FC = () => {
           <SiteLogo className="h-14 w-auto" />
           <span className="hidden sm:block leading-none">
             <span className="block font-display text-xl tracking-wide uppercase">{BIZ.short}</span>
-            <span className="block text-[11px] uppercase tracking-[0.3em] text-ink/60 mt-1">{BIZ.region}{BIZ.established ? ` · Est. ${BIZ.established}` : ''}</span>
+            <span className="block text-[11px] uppercase tracking-[0.3em] text-ink/60 mt-1">{BIZ.region}{BIZ.established ? ` · Since ${BIZ.established}` : ''}</span>
           </span>
         </Link>
 
@@ -155,7 +154,7 @@ export const PageHero: React.FC<{ line1: string; line2: string; tagline: string[
     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
     <div className="relative h-full mx-auto max-w-7xl px-5 md:px-8 flex flex-col justify-end pb-14 md:pb-20 text-center md:text-left">
       <SlashLine parts={tagline} light />
-      <h1 className="mt-4 font-display uppercase text-white leading-[0.9] text-6xl sm:text-7xl md:text-8xl">
+      <h1 className="font-display uppercase text-white leading-[0.9] text-6xl sm:text-7xl md:text-8xl">
         {line1}
         <br />
         {line2}
@@ -171,7 +170,7 @@ export const CtaBand: React.FC<{ heading: string; cta?: string }> = ({ heading, 
     <div className="mx-auto max-w-7xl px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-[1fr_auto] gap-10 items-end text-center md:text-left">
       <div>
         <Eyebrow light>Free quotes · {BIZ.areas.join(' · ')}</Eyebrow>
-        <h2 className="mt-4 font-display uppercase text-5xl md:text-7xl leading-[0.95]">{heading}</h2>
+        <h2 className="font-display uppercase text-5xl md:text-7xl leading-[0.95]">{heading}</h2>
       </div>
       <div className="flex flex-col sm:flex-row gap-3">
         <Button to="/contact" variant="light" className="w-full sm:w-auto">
@@ -197,7 +196,7 @@ export const Footer: React.FC = () => (
         </p>
       </div>
       <div>
-        <Eyebrow light>Contact</Eyebrow>
+        <Label light>Contact</Label>
         {/* mobile: big tap targets */}
         <div className="mt-4 grid gap-3 md:hidden">
           <a href={BIZ.phoneHref} className="flex items-center justify-center gap-2 bg-white text-ink py-3.5 text-sm font-semibold uppercase tracking-[0.12em]">
@@ -227,7 +226,7 @@ export const Footer: React.FC = () => (
         </ul>
       </div>
       <div>
-        <Eyebrow light>Site</Eyebrow>
+        <Label light>Site</Label>
         <ul className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm md:block md:space-y-2">
           {NAV.map((l) => (
             <li key={l.to}><Link to={l.to} className="hover:text-white">{l.label}</Link></li>
@@ -247,6 +246,6 @@ export const Footer: React.FC = () => (
 /** Thin banner marking this as an unpublished preview. Remove at launch. */
 export const PreviewStrip: React.FC = () => (
   <div className="bg-[#f3f1ec] text-ink/70 text-[11px] uppercase tracking-[0.2em] text-center py-2 px-4">
-    Website preview for {BIZ.name}: not live yet. Anything tagged demo is an example.
+    Website preview for {BIZ.name}: not live yet, anything tagged demo is an example
   </div>
 );
