@@ -11,9 +11,9 @@ import { QuoteRates } from './types';
 // Business identity — shown in nav, footer, schema and page titles.
 // THE per-client swap file: change everything here + constants/images.ts, done.
 export const SITE = {
-  name: 'Hart Stone',
+  name: 'Your Business Name',
   // Wordmark in navbar/footer: middle part renders in the brand accent colour.
-  brandParts: ['HART', 'STONE', 'LTD'] as [string, string, string],
+  brandParts: ['YOUR', 'BUSINESS', 'NAME'] as [string, string, string],
   tagline: 'Brick & Block',
   city: 'Christchurch',
   // Booking page: "Serving ..." heading
@@ -55,7 +55,7 @@ export const BRICK_RATES: QuoteRates = {
 };
 
 export const CONTACT_INFO = {
-  email: 'info@hartstone.co.nz',
+  email: 'info@yourbusiness.co.nz',
   phone: '021-XXX-XXXX',
   address: 'Christchurch, NZ',
   areas: ['Christchurch City', 'Selwyn District', 'Waimakariri', 'Rolleston', 'Rangiora', 'Kaiapoi', 'Lincoln', 'Brighton']
