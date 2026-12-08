@@ -187,7 +187,8 @@ export const PROJECTS: Project[] = [
 
 // Real reviews (Google / Builderscrack), trimmed to the key lines.
 // demo: true shows an "Example review" tag. Remove it for real reviews.
-export const REVIEWS: { quote: string; who: string; where: string; demo?: boolean }[] = [
+// avatar: optional reviewer photo path (Google profile pic); without one a coloured initial shows.
+export const REVIEWS: { quote: string; who: string; where: string; avatar?: string; demo?: boolean }[] = [
   { quote: 'Placeholder review: paste a real Google or Builderscrack review here', who: 'Customer name', where: 'Google review', demo: true },
   { quote: 'Placeholder review: short and specific works best', who: 'Job, suburb', where: 'Builderscrack', demo: true },
   { quote: 'Placeholder review: pick ones that mention tidy, on time, quality', who: 'Job, suburb', where: 'Builderscrack', demo: true },
