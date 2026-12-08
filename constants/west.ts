@@ -1,54 +1,49 @@
-// DESIGN 2 (editorial layout): all business content lives here.
-// Every value below is an obvious PLACEHOLDER. A reskin replaces this file's
-// content (plus public/images/<slug>/ and index.html) and touches no components.
+// BHL Bricklaying Ltd (Hamilton): content for the revamp preview, 8 Dec 2026.
+// Sources: bhl.nz (services, phone, PO Box, email, LBP number, membership),
+// Hinuera Stone installers list (approved installer, contact Kevin).
+// Not found: reviews, ratings, Facebook, year established. Demo items are tagged on the page.
 
 export const BIZ = {
-  name: 'Your Business Name Ltd',
-  short: 'Your Business Name',
-  owner: 'Owner Name',
-  established: 2020, // 0 hides "Est." everywhere
-  phoneDisplay: '021 XXX XXXX',
-  phoneHref: 'tel:+6421000000',
-  whatsappHref: 'https://wa.me/6421000000',
-  facebookHref: 'https://www.facebook.com/', // '' hides the Facebook links
-  builderscrackHref: 'https://builderscrack.co.nz/',
-  base: 'Your Town',
-  region: 'Your Region',
-  // First entry = base town; the rest are listed as districts on the About page.
-  areas: ['Your Town', 'Suburb One', 'Suburb Two', 'Suburb Three'],
-  // Hero paragraph under "Laid level. Built solid." (desktop only).
-  heroBlurb: 'Brick, block and stone work across Your Region. Placeholder line: trade credentials and years laying go here.',
-  // Home "Our standard" section.
+  name: 'BHL Bricklaying Ltd',
+  short: 'BHL Bricklaying',
+  owner: 'Kevin',
+  established: 0, // 0 hides "Est." everywhere
+  phoneDisplay: '027 4964 607',
+  phoneHref: 'tel:+64274964607',
+  whatsappHref: 'https://wa.me/64274964607',
+  facebookHref: '', // '' hides the Facebook links
+  builderscrackHref: '',
+  base: 'Hamilton',
+  region: 'Waikato',
+  areas: ['Hamilton', 'Waikato'],
+  heroBlurb: 'Brick, block and Hinuera stone work for homes and light commercial builds across Hamilton and the Waikato. Licensed Building Practitioner.',
   intro: [
-    'Placeholder intro. Who the crew is, where they are based and how long they have been laying brick and block.',
-    'Placeholder line on why builders and homeowners pick them: turns up, tidy site, straight answers, free quote.',
+    'BHL Bricklaying is a Hamilton brick and block contractor, building for homeowners, builders and light commercial projects across the Waikato.',
+    'Licensed Building Practitioner, member of Brick and Block Layers Waikato and an approved Hinuera Stone installer.',
   ],
-  // About page.
-  aboutHeading: 'A local bricklaying crew.',
+  aboutHeading: 'Hamilton brick, block and stone.',
   about: [
-    'Placeholder story. Who set the business up, when, where they are based and the areas they cover.',
-    'Placeholder line on qualifications and memberships (LBP, Master Brick & Blocklayers, etc.).',
-    'Placeholder line on how they work: fair quote, honest advice, work that lasts.',
+    'BHL Bricklaying lays brick, block and stone for homes and light commercial buildings around Hamilton and the wider Waikato.',
+    'We are Licensed Building Practitioners (BP 118693), members of Brick and Block Layers Waikato, and an approved installer for Hinuera Stone.',
+    'From a brick fence or feature wall to a full commercial facade, every job gets the same care: square set-out, clean joints and a tidy site.',
   ],
-  footerBlurb: 'Placeholder: one line on what they build and where.',
+  footerBlurb: 'Brick, block and Hinuera stone work for homes and light commercial builds across Hamilton and the Waikato.',
   credentials: [
-    'Credential one (placeholder)',
-    'Credential two (placeholder)',
-    'Public liability insured (placeholder)',
-    'Verified profile (placeholder)',
+    'Licensed Building Practitioner BP 118693',
+    'Member, Brick and Block Layers Waikato',
+    'Approved Hinuera Stone installer',
+    'Residential & light commercial',
   ],
   // Set a score to '' to hide that platform from the rating strip.
   ratings: {
-    google: { score: 'X.X', count: 'XX' },
-    builderscrack: { score: 'X.X', count: 'XX' },
+    google: { score: '', count: '' },
+    builderscrack: { score: '', count: '' },
   },
 };
 
-// Logo files. Leave empty to show the "YOUR LOGO" placeholder box.
-// Client logos go in public/images/<slug>/ (dark-on-light and light-on-dark versions).
 export const LOGO = {
-  dark: '',
-  light: '',
+  dark: '/images/bhl/logo.png',
+  light: '/images/bhl/logo-light.png',
 };
 
 // Placeholder photo pool: generic stock until the client's own work is dropped in.
@@ -68,20 +63,26 @@ const STOCK = {
 export const DEMO_IMAGES: string[] = Object.values(STOCK);
 export const isDemo = (src: string) => DEMO_IMAGES.includes(src);
 
-// Every slot the pages use. Reskin: point each at /images/<slug>/<file>.
+// Every slot the pages use. BHL's own photos are the three in /images/bhl/;
+// everything else is template stock and shows a "Demo image" tag.
+const OWN = {
+  commercial: '/images/bhl/red-brick-commercial.jpg',
+  house: '/images/bhl/red-brick-house-fence.jpg',
+  centre: '/images/bhl/commercial-centre.jpg',
+};
 export const IMG = {
-  hero: STOCK.a,
+  hero: OWN.commercial,
   texture: STOCK.f,
   trowel: STOCK.e,
-  redGable: STOCK.b,
-  redGableHd: STOCK.a,
-  redHome: STOCK.c,
+  redGable: OWN.house,
+  redGableHd: OWN.commercial,
+  redHome: OWN.house,
   letterbox: STOCK.d,
   blackHome2: STOCK.g,
-  whiteFeature: STOCK.f,
+  whiteFeature: OWN.centre,
   whiteFins: STOCK.h,
   whiteGarage: STOCK.b,
-  darkGable: STOCK.h,
+  darkGable: OWN.centre,
   blockScaffold: STOCK.d,
   chimney: STOCK.c,
   creamCorner: STOCK.e,
@@ -101,10 +102,9 @@ export const IMG = {
 
 // Home hero slideshow (crossfades). pos = CSS object-position for framing.
 export const HERO_SLIDES = [
-  { img: IMG.hero, title: 'Project one', pos: '50% 60%' },
-  { img: IMG.whiteFeature, title: 'Project two', pos: '50% 55%' },
-  { img: IMG.redHome, title: 'Project three', pos: '50% 60%' },
-  { img: IMG.darkGable, title: 'Project four', pos: '50% 45%' },
+  { img: OWN.commercial, title: 'Red brick commercial building', pos: '40% 50%' },
+  { img: OWN.house, title: 'Red brick home and boundary wall', pos: '55% 50%' },
+  { img: OWN.centre, title: 'Brick commercial centre', pos: '60% 50%' },
 ];
 
 export const NAV = [
@@ -127,35 +127,35 @@ export interface Service {
 export const SERVICES: Service[] = [
   {
     n: '01',
-    title: 'Brick veneer homes',
-    line: 'New builds in clay, concrete and painted brick.',
-    body: 'Full brick veneer for new homes and additions, from classic red clay to black-on-black and painted finishes. We work to the builder’s programme and keep the site ready for the next trade.',
-    points: ['New builds & extensions', 'Clay, concrete & German brick', 'Painted & feature brickwork', 'Gables, pillars & fins'],
-    img: IMG.redHome,
+    title: 'Brick laying',
+    line: 'Brick veneer homes, boundary walls and features.',
+    body: 'Brick veneer for new homes and additions, brick boundary walls, pillars and feature work, laid to the builder\u2019s programme.',
+    points: ['New homes & additions', 'Boundary walls & pillars', 'Feature brickwork', 'Alterations'],
+    img: OWN.house,
   },
   {
     n: '02',
-    title: 'Blockwork',
-    line: 'Block walls, foundations and garages, built true.',
+    title: 'Block laying',
+    line: 'Foundations, retaining and structural block.',
     body: 'Structural and feature blockwork for foundations, garages, retaining and boundary walls. Set out square, laid level and filled to spec.',
-    points: ['Block foundations', 'Garages & boundary walls', 'Retaining walls', 'Commercial blockwork'],
+    points: ['Block foundations', 'Retaining walls', 'Garages & boundary walls', 'Structural block'],
     img: IMG.blockScaffold,
   },
   {
     n: '03',
-    title: 'Stone & outdoor living',
-    line: 'Fireplaces, chimneys and outdoor rooms.',
-    body: 'Stone-veneer fireplaces, outdoor kitchens and chimneys that turn a patio into somewhere you actually use. Built solid, finished neat.',
-    points: ['Outdoor fireplaces', 'Stone veneer', 'Chimneys', 'Planters & garden walls'],
-    img: IMG.bcOutdoorFire,
+    title: 'Stone & Hinuera stone',
+    line: 'Approved Hinuera Stone installer.',
+    body: 'Hinuera stone and stone veneer for feature walls, fireplaces, entrances and outdoor living, installed by an approved Hinuera Stone installer.',
+    points: ['Hinuera stone', 'Stone veneer', 'Feature walls & entrances', 'Outdoor fireplaces'],
+    img: IMG.bcStoneFire,
   },
   {
     n: '04',
-    title: 'Repairs & small jobs',
-    line: 'Letterboxes, steps, sills and damaged brick.',
-    body: 'No job too small. Brick letterboxes, steps, window sills, new door openings in existing walls and matching repairs to damaged brickwork.',
-    points: ['Brick letterboxes', 'Steps & window sills', 'New openings in brick walls', 'Damaged brick replaced'],
-    img: IMG.letterbox,
+    title: 'Light commercial',
+    line: 'Shops, offices and commercial facades.',
+    body: 'Brick and block for light commercial buildings: retail, offices and mixed-use facades, worked around the main contractor\u2019s programme.',
+    points: ['Retail & offices', 'Brick facades', 'Commercial blockwork', 'Working to programme'],
+    img: OWN.commercial,
   },
 ];
 
@@ -168,29 +168,28 @@ export interface Project {
 }
 
 export const FEATURED: { title: string; note: string; main: string; detail: string }[] = [
-  { title: 'Featured project one', note: 'Placeholder: brick type and job, suburb.', main: IMG.hero, detail: IMG.redGable },
-  { title: 'Featured project two', note: 'Placeholder: brick type and job, suburb.', main: IMG.whiteFeature, detail: IMG.whiteFins },
-  { title: 'Featured project three', note: 'Placeholder: brick type and job, suburb.', main: IMG.redHome, detail: IMG.darkGable },
+  { title: 'Red brick commercial', note: 'Two-storey red brick facade with arched entry. Light commercial.', main: OWN.commercial, detail: OWN.centre },
+  { title: 'Brick home & boundary wall', note: 'Red brick home with matching brick pillars and boundary wall.', main: OWN.house, detail: OWN.commercial },
+  { title: 'Commercial centre', note: 'Red brick commercial centre with brick pillars.', main: OWN.centre, detail: OWN.house },
 ];
 
-const P = BIZ.base;
 export const PROJECTS: Project[] = [
-  { title: 'Brick veneer home', tag: 'Brick', place: P, img: IMG.hero },
-  { title: 'Feature gable', tag: 'Brick', place: P, img: IMG.redGable },
-  { title: 'New build', tag: 'Brick', place: P, img: IMG.whiteFeature },
-  { title: 'Brick letterbox', tag: 'Repairs', place: P, img: IMG.letterbox },
-  { title: 'Outdoor fireplace', tag: 'Stone', place: P, img: IMG.bcOutdoorFire },
-  { title: 'Blockwork', tag: 'Block', place: P, img: IMG.blockScaffold },
-  { title: 'Brick repair', tag: 'Repairs', place: P, img: IMG.bcRepair },
-  { title: 'Stone feature', tag: 'Stone', place: P, img: IMG.bcStoneFire },
+  { title: 'Red brick commercial facade', tag: 'Brick', place: 'Commercial', img: OWN.commercial },
+  { title: 'Brick home & boundary wall', tag: 'Brick', place: 'Residential', img: OWN.house },
+  { title: 'Brick commercial centre', tag: 'Brick', place: 'Commercial', img: OWN.centre },
+  { title: 'Example: brick veneer home', tag: 'Brick', place: 'Demo', img: STOCK.a },
+  { title: 'Example: blockwork', tag: 'Block', place: 'Demo', img: STOCK.d },
+  { title: 'Example: stone feature', tag: 'Stone', place: 'Demo', img: STOCK.e },
+  { title: 'Example: feature brick', tag: 'Brick', place: 'Demo', img: STOCK.b },
+  { title: 'Example: new build', tag: 'Brick', place: 'Demo', img: STOCK.c },
 ];
 
 // Real reviews (Google / Builderscrack), trimmed to the key lines.
-// demo: true shows an "Example review" tag. Remove it for real reviews.
+// demo: true shows an "Example review" tag. Swap in real ones from Kevin's clients.
 export const REVIEWS: { quote: string; who: string; where: string; demo?: boolean }[] = [
-  { quote: 'Placeholder review. Paste a real Google or Builderscrack review here.', who: 'Customer name', where: 'Google review', demo: true },
-  { quote: 'Placeholder review. Short and specific works best.', who: 'Job, suburb', where: 'Builderscrack', demo: true },
-  { quote: 'Placeholder review. Pick ones that mention tidy, on time, quality.', who: 'Job, suburb', where: 'Builderscrack', demo: true },
+  { quote: 'Your best client reviews show here, word for word. A line about quality and tidy work goes a long way.', who: 'Homeowner, Hamilton', where: 'Google review', demo: true },
+  { quote: 'Builders and project managers you work with regularly make strong references for commercial work.', who: 'Builder, Waikato', where: 'Google review', demo: true },
+  { quote: 'Three short, specific reviews beat a long list. We can pull these from Google once you have them.', who: 'Client, Hamilton', where: 'Google review', demo: true },
 ];
 
 export const PILLARS = [
