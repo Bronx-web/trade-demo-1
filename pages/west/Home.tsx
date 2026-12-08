@@ -214,7 +214,7 @@ const Home: React.FC = () => {
                 <blockquote className="mt-5 text-lg leading-relaxed flex-1">“{r.quote}”</blockquote>
                 <figcaption className="mt-6 text-sm text-ink/60">
                   {r.who} · {r.where}
-                  {r.demo && <span className="ml-2 bg-ink text-white text-[10px] font-semibold uppercase tracking-[0.2em] px-2 py-0.5">Example review</span>}
+                  {r.demo && <span className="ml-2 inline-block whitespace-nowrap bg-ink text-white text-[10px] font-semibold uppercase tracking-[0.2em] px-2 py-0.5">Example review</span>}
                 </figcaption>
               </Reveal>
             ))}
